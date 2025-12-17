@@ -1,0 +1,425 @@
+/* 键盘样式 ------------------------------------------oooooooooo----------------------------------------*/
+.yangshi-keyboard {
+  position: fixed; /* 设置为固定定位 */
+  bottom: 0; /* 键盘固定在屏幕底部 */
+  left: 50%; /* 左边界从50%开始，配合transform来真正居中 */
+  transform: translateX(-50%); /* 利用translateX(-50%)将其从中心位置平移，保证完全居中 */
+  width: 95%; /* 宽度为屏幕的90% */
+  display: grid; /* 使用网格布局 */
+  grid-template-columns: repeat(4, 1fr); /* 四列等宽 */
+  gap: 5px; /* 设置键与键之间的间距 */
+  background-color: #f0f0f0;
+  z-index: 100;
+  padding: 10px 0; /* 给键盘上下留一些空间 */
+  border-radius: 20px;     /* 设置圆角 */
+  
+}
+
+.key {
+  max-width: 95px;
+  width: 21vw !important; /* 各键宽度根据屏幕自动调整 */
+  height: 55px; /* 可以根据需要调整按键高度 */
+  gap: 5px; /* 设置键与键之间的间距 */
+  background-color: #ffffff; /* 设置背景色，颜色为浅灰白色 */
+  color: #000000; /*文字颜色*/
+  /* 添加其他样式，如边框、背景色、字体大小等 */
+  font-size: 30px; /* 设置文字字体大小为16像素，可以根据需要调整 */
+  font-family: '微软雅黑', sans-serif; /* 设置文字字体为微软雅黑，如已在系统中安装了该字体 */
+  font-weight: normal; /* 取消加粗 */
+  display: flex;           /* 启用 flexbox 布局 */
+  justify-content: center; /* 水平居中对齐 */
+  align-items: center;     /* 垂直居中对齐 */
+  border-radius: 20px;     /* 设置圆角 */
+  outline: none !important;           /* 移除外部轮廓 */
+}
+.key[plain]{
+  border: none;
+  background-color: #ffffff; /* 设置背景色，颜色为浅灰白色 */
+}
+/* 按键被按下时的样式 */
+.key:active {
+  background-color: #007aff; /* 按键被按下时的背景色 */
+  color: #ffffff; /* 按键被按下时的文字颜色 */
+  outline: none;        /* 移除外部轮廓 */
+  box-shadow: none;     /* 移除阴影 */
+}
+.key.special {
+  grid-column: span 1; /* 特殊键（删除和确定）跨越两列 */
+  background-color: #3b9aff; /* 设置背景色，颜色为浅灰白色 */
+  /* 根据需要添加其他特殊样式 */
+}
+.key.special:active {
+  background-color: #007aff; /* 按键被按下时的背景色 */
+  color: #ffffff; /* 按键被按下时的文字颜色 */
+}
+.key.special.confirm {
+  grid-column: 4 / 5; /* 确定键占据第四列 */
+  grid-row: 2 / 5;    /* 确定键从第二行开始，延伸到第五行（即覆盖第二、三、四行） */
+  height: 100%;   /* 调整高度以填满其网格区域 */
+  display: flex;       /* 使用弹性盒子布局 */
+  align-items: center; /* 垂直居中 */
+  justify-content: center; /* 水平居中 */
+  flex-direction: column; /* 子项垂直排列 */
+  background-color: #007aff; /* 设置背景色，颜色为浅灰白色 */
+  color: #ffffff; /*文字颜色*/
+}
+
+.key.special.confirm:active {
+  background-color: #5eabfd; /* 按键被按下时的背景色 */
+  color: rgb(255, 255, 255); /* 按键被按下时的文字颜色 */
+}
+
+.input-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;  /* 确保子元素从顶部开始排列 */
+  align-items: center; /* 水平居中 */
+  padding: 2px; /* 设置容器的内边距 */
+  background-color: #f0f0f0; /* 容器的背景色 */
+  border-radius: 20px; /* 容器圆角 */
+  margin-left: 10px; /* 容器的外边距 */
+  margin-right: 10px; /* 容器的外边距 */
+  height: 60px; /* 设置容器高度 */
+  margin-top: 0px; /* 设置与上一个元素之间的距离 */
+}
+
+.input-display {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  font-size: 40px;
+  text-align: center;
+  background-color: #ffffff;
+  border-radius: 20px;
+  margin-bottom: 0px; /* 设置与下一个元素之间的距离 */
+  border: 1px solid #ccc;
+  width: 96%;
+  height: 25px;
+
+}
+
+/* 人员弹出框样式 */
+.popup-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* 半透明背景 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+  
+}
+
+.popup-content {
+  background-color: #ffffff;
+  padding: 15px;
+  border-radius: 15px;
+  width: 85%; /* 弹出框宽度 */
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px; /* 行间距 */
+  border-radius: 20px;     /* 设置圆角 */
+  outline: none !important;           /* 移除外部轮廓 */
+}
+
+.popup-row {
+  display: flex;
+  justify-content: space-between; /* 按钮横向均匀分布 */
+}
+
+.popup-btn {
+  width: 18%; /* 每个按钮宽度占父容器的23% */
+  height: 40px; /* 按钮高度 */
+  background-color: #f5f5f5;
+  color: rgb(0, 0, 0);
+  border-radius: 15px; /* 圆角按钮 */
+  font-size: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  outline: none; /* 去除点击时的蓝色轮廓 */
+  box-shadow: none; /* 移除阴影效果 */
+}
+.popup-btn[plain] {
+  border: none;
+  background-color: #f0f0f0;
+}
+.popup-btn.selected {
+  background-color: #007aff; /* 选中时的背景颜色 */
+  color: white; /* 选中时的文字颜色 */
+}
+
+.popup-btn:active {
+  background-color: #005bb5; /* 按钮按下时的背景颜色 */
+}
+
+/* 修改名称弹出框样式 */
+.name-edit-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 60;
+}
+
+.popup-content-name {
+  background-color: #ffffff;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* 行间距 */
+  border-radius: 20px;     /* 设置圆角 */
+  background: #fff;
+  padding: 20px;
+  width: 50%;
+  height: 12%;
+
+}
+.name-input {
+  padding: 5px;
+  margin-bottom: 5px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  /* 使用 flexbox 来居中内容 */
+  display: flex;
+  justify-content: center;  /* 水平居中 */
+  align-items: center;      /* 垂直居中 */
+  text-align: center;       /* 文本水平居中 */
+}
+.popup-buttons {
+  display: flex;
+  justify-content: space-between;  /* 按钮之间保持一定的间距 */
+}
+.confirm-btn, .cancel-btn {
+  display: flex;
+  width: 45%;  /* 使按钮宽度相同 */
+  height: 32px;
+  padding: 15px;
+  font-size: 12px;
+  border-radius: 5px;
+  justify-content: center;  /* 水平居中 */
+  align-items: center;  /* 垂直居中 */
+}
+.confirm-btn {
+  background-color: #007aff;
+  color: #fff;
+}
+.cancel-btn {
+  background-color: #007bff80;
+  color: #fff;
+}
+/* 日期选择器的样式 */
+.picker {
+  text-align: right;
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 0px; /* 设置与下一个元素之间的距离 */
+  padding-right: 2%;
+}
+/* 登记数据表的样式 */
+.scrollable-table {
+  width: 95%; /* 表格宽度 */
+  margin-left: auto; /* 左边距自动 */
+  margin-right: auto; /* 右边距自动 */
+  margin-top: 0px; /* 距离上一个元素的距离，可根据需要调整 */
+  background-color: rgba(255, 255, 255, 0.850);
+  max-height: 42vh; /* 可以根据您的实际需要调整这个值 */
+  overflow-y: auto;
+}
+.table-row-shuju-shang {
+  display: flex;
+  width: 100%;
+  border-bottom: 1px solid #ccc; /* 底部边框线 */
+}
+.table-row-shuju {
+  display: flex;
+  width: 100%;
+  position: relative; /* 为伪元素定位提供参考 */
+}
+.table-row-shuju::after {
+  content: ""; /* 生成伪元素 */
+  position: absolute; /* 绝对定位 */
+  left: 80px; /* 设置从右偏移的距离 */
+  bottom: 0; /* 底部对齐 */
+  width: calc(100% - 10px); /* 缩短底部线长度 */
+  border-bottom: 1px solid #ccc; /* 底部边框线 */
+}
+
+
+.table-shuju-shang {
+  width: 95%; /* 表格宽度 */
+  margin-left: auto; /* 左边距自动 */
+  margin-right: auto; /* 右边距自动 */
+  margin-top: 0px; /* 距离上一个元素的距离，可根据需要调整 */
+  background-color: #ffffff; /* 背景颜色 */
+  border-top-left-radius: 10px;  /* 左下角圆角 */
+  border-top-right-radius: 10px; /* 右下角圆角 */
+}
+.table-shuju-xia {
+  width: 95%; /* 表格宽度 */
+  margin-left: auto; /* 左边距自动 */
+  margin-right: auto; /* 右边距自动 */
+  margin-top: 0px; /* 距离上一个元素的距离，可根据需要调整 */
+  background-color: #ffffff; /* 背景颜色 */
+  border-bottom-left-radius: 10px;  /* 左下角圆角 */
+  border-bottom-right-radius: 10px; /* 右下角圆角 */
+}
+.table-row-shuju-xia {
+  display: flex;
+  width: 100%;
+  /*border-bottom: 1px solid #05C160; /* 底部边框线 */
+}
+
+.table-cell {
+  flex: 1; /* 每个单元格均分宽度 */
+  text-align: center; /* 文本居中 */
+  /*border: 1px solid #05C160; /* 单元格边框 */
+  padding: 5px 0; /* 垂直内边距 */
+  /* 移除边框样式或设置边框颜色为透明 */
+  border: 1px solid transparent;
+}
+/* 表格删除样式 */
+.table-row-delete {
+  position: relative; /* 设置相对定位，为伪元素的定位提供上下文 */
+  display: flex;
+  width: 100%;
+  color: #bebebe;
+  /* 移除原有的 border-bottom */
+  /* border-bottom: 1px solid #ccc; */
+}
+
+/* 使用 ::before 创建自定义底部边框线 */
+.table-row-delete::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 80px; /* 设置左边的偏移距离，可以根据需要调整 */
+  right: 0; /* 右边可以保持不变或设置特定宽度 */
+  height: 1px; /* 边框的高度 */
+  border-bottom: 1px solid #ccc; /* 底部边框线 */
+}
+/* 保持 ::after 的红色横杠 */
+.table-row-delete::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 90%;
+  height: 0.5px;
+  background-color: 1px solid #aaaaaa; /* 横杠颜色 */
+  transform: translate(-50%, -50%);
+}
+/* 当贝选择删除时行数据的样式 */
+.table-row-selected {
+  border-bottom: 1px solid rgb(255, 0, 0); /* 底部边框线 */
+  background-color: #ff000025;
+}
+/* 价格的虚拟框的样式 */
+.custom-modal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center; /* 文字居中 */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.1); /* 半透明遮罩 */
+  z-index: 50; /* 高于键盘的z-index */
+}
+
+.modal-content {
+  background-color: white;
+  padding: 20px;
+  border-radius: 25px;
+  width: 55%;  /* 调整为所需的宽度 */
+  height: 8%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* 可选的阴影效果 */
+}
+.button {
+  margin: 0 10px; /* 在按钮和输入显示框之间添加空间 */
+  padding: 5px 10px; /* 按钮内边距 */
+  width: 35px;
+  background-color: #007aff; /* 按钮背景色 */
+  border-radius: 20px; /* 圆角边框 */
+  user-select: none; /* 禁止文本选择 */
+  color: rgb(255, 255, 255);
+  font-size: 18px; /* 字体大小 */
+  /* 可添加更多样式，如悬浮效果等 */
+}
+.input-display-price {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  font-size: 23px;
+  text-align: center;
+  background-color: #ffffff;
+  border-radius: 20px;
+  margin-bottom: 0px; /* 设置与下一个元素之间的距离 */
+  border: 1px solid #ccc;
+  width: 96%;
+  height: 20px;
+
+}
+.circle-button-type {
+  position: fixed; /* 固定定位 */
+  bottom: 59%; /* 距离屏幕底部 200rpx */
+  right: 3.6%; /* 距离屏幕右侧 100rpx */
+  width: 50rpx; /* 按钮宽度 */
+  height: 50rpx; /* 按钮高度 */
+  border-radius: 25%; /* 圆形按钮 */
+  background-color: #ffffff; /* 背景颜色 */
+  color: rgb(0, 0, 0); /* 按钮文本颜色 */
+  display: flex; /* 居中布局 */
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* 层级 */
+  font-size: 36rpx; /* 按钮内文字大小 */
+}
+.circle-button-fac {
+  position: fixed; /* 固定定位 */
+  bottom: 52%; /* 距离屏幕底部 200rpx */
+  right: 3.6%; /* 距离屏幕右侧 100rpx */
+  width: 50rpx; /* 按钮宽度 */
+  height: 50rpx; /* 按钮高度 */
+  border-radius: 25%; /* 圆形按钮 */
+  background-color: #ffffff; /* 背景颜色 */
+  color: rgb(0, 0, 0); /* 按钮文本颜色 */
+  display: flex; /* 居中布局 */
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* 层级 */
+  font-size: 36rpx; /* 按钮内文字大小 */
+}
+
+.circle-button-user {
+  position: fixed; /* 固定定位 */
+  bottom: 56%; /* 距离屏幕底部 200rpx */
+  right: 3.6%; /* 距离屏幕右侧 100rpx */
+  width: 50rpx; /* 按钮宽度 */
+  height: 50rpx; /* 按钮高度 */
+  border-radius: 25%; /* 圆形按钮 */
+  background-color: #ffffff; /* 背景颜色 */
+  color: rgb(0, 0, 0); /* 按钮文本颜色 */
+  display: flex; /* 居中布局 */
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* 层级 */
+  font-size: 36rpx; /* 按钮内文字大小 */
+}
+
+
+

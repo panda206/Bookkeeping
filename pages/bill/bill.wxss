@@ -1,0 +1,129 @@
+/* pages/bill/bill.wxss */
+/* 日期选择器的样式 */
+.picker {
+  text-align: right;
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 0px; /* 设置与下一个元素之间的距离 */
+  padding-right: 2%;
+}
+
+.table-shuju-shang {
+  width: 95%; /* 表格宽度 */
+  margin-left: auto; /* 左边距自动 */
+  margin-right: auto; /* 右边距自动 */
+  margin-top: 0px; /* 距离上一个元素的距离，可根据需要调整 */
+  background-color: #007aff; /* 背景颜色 */
+  border-top-left-radius: 10px;  /* 左下角圆角 */
+  border-top-right-radius: 10px; /* 右下角圆角 */
+  color: #ffffff;
+}
+.table-shuju-shang-fac {
+  width: 95%; /* 表格宽度 */
+  margin-left: auto; /* 左边距自动 */
+  margin-right: auto; /* 右边距自动 */
+  margin-top: 10px; /* 距离上一个元素的距离，可根据需要调整 */
+  background-color: #004896; /* 背景颜色 */
+  border-radius: 10px;  /* 左下角圆角 */
+  color: #ffffff;
+}
+.table-shuju-xia {
+  width: 95%; /* 表格宽度 */
+  margin-left: auto; /* 左边距自动 */
+  margin-right: auto; /* 右边距自动 */
+  margin-top: 0px; /* 距离上一个元素的距离，可根据需要调整 */
+  background-color: #007aff; /* 背景颜色 */
+  border-bottom-left-radius: 10px;  /* 左下角圆角 */
+  border-bottom-right-radius: 10px; /* 右下角圆角 */
+  color: #ffffff;
+}
+.table-row-shuju-shang {
+  display: flex;
+  width: 100%;
+  margin-top: 0px; /* 距离上一个元素的距离，可根据需要调整 */
+}
+.table-row-shuju-shang-top {
+  display: flex;
+  width: 100%;
+  margin-top: 10px; /* 距离上一个元素的距离，可根据需要调整 */
+}
+.table-row-shuju-xia {
+  display: flex;
+  width: 100%;
+  
+  /*border-bottom: 1px solid #05C160; /* 底部边框线 */
+}
+.table-cell {
+  flex: 1; /* 每个单元格均分宽度 */
+  text-align: center; /* 文本居中 */
+  padding: 5px 0; /* 垂直内边距 */
+
+}
+.table-cell-fac {
+  text-align: center; /* 文本居中 */
+  padding: 5px 0; /* 垂直内边距 */
+}
+.table-cell-fac.facname {
+  text-align: center; /* 文本居中 */
+  width: 80px
+}
+.table-cell-fac.quantify {
+  text-align: right; /* 文本居中 */
+  width: 120px
+}
+.table-cell-fac.totalcny {
+  text-align: right; /* 文本居中 */
+  width: 100px
+}
+.table-cell-fac.facname-1 {
+  text-align: center; /* 文本居中 */
+  width: 80px
+}
+.table-cell-fac.quantify-1 {
+  text-align: center; /* 文本居中 */
+  width: 160px
+}
+.table-cell-fac.totalcny-1 {
+  text-align: center; /* 文本居中 */
+  width: 70px
+}
+
+.table-cell-top {
+  flex: 1; /* 每个单元格均分宽度 */
+  text-align: center; /* 文本居中 */
+  padding: 5px 0; /* 垂直内边距 */
+
+}
+.table {
+  width: 95%; /* 表格宽度 */
+  margin-left: auto; /* 左边距自动 */
+  margin-right: auto; /* 右边距自动 */
+  margin-top: 0px; /* 距离上一个元素的距离，可根据需要调整 */
+  background-color: #ffffff; /* 背景颜色 */
+}
+.table-row-top {
+  display: flex;
+  flex-direction: row;
+  padding: 0px;
+}
+.table-row {
+  display: flex;
+  flex-direction: row;
+  padding: 0px;
+  border-bottom: 0.5px solid #007bff5b
+}
+.table-row-fac {
+  display: flex;
+  flex-direction: row;
+  padding: 0px;
+  border-bottom: 0.5px solid #007bff5b
+}
+.balance-cell.negative {
+  color: #F13F3D;
+}
+
+.balance-cell.positive {
+  color: #25bb00;
+}
+
+

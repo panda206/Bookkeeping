@@ -1,7 +1,54 @@
-<!--index.wxml-->
-<navigation-bar title="Weixin" back="{{false}}" color="black" background="#FFF"></navigation-bar>
-<scroll-view class="scrollarea" scroll-y type="list">
-  <view class="container">
-    Weixin
+<!-- pages/index/index.wxml -->
+<view class="container {{connected}}">
+  <!-- 第一行文本框和按钮 -->
+  <view class="input-row">
+    <button class="btn" bindtap="decrease1">-</button>
+    <input class="input-box" value="{{value1}}" bindinput="onInput1" />
+    <button class="btn" bindtap="increase1">+</button>
+    <button class="btn" bindtap="decrease2">-</button>
+    <input class="input-box" value="{{value2}}" bindinput="onInput2" />
+    <button class="btn" bindtap="increase2">+</button>
   </view>
-</scroll-view>
+</view>
+<view class="container_2">
+  <view class="row" wx:for="{{rows}}" wx:key="index">
+    <!-- 第一列文本框 -->
+    <input class="text-box" data-index="{{index}}" value="{{item.text}}" placeholder="无" bindinput="onTextInput" />
+
+    <!-- 数字文本框2，增加和减小按钮 -->
+    <view class="input-with-buttons">
+      <button class="btn_discount" bindtap="decrease_discount" data-index="{{index}}">-</button>
+      <input class="num-box" value="{{item.num1}}" bindinput="onNumInput" bindblur="onNumBlur" data-index="{{index}}" />
+      <button class="btn_discount" bindtap="increase_discount" data-index="{{index}}">+</button>
+    </view>
+    <!-- 数字文本框3， -->
+    <view class="input-with-buttons">
+      <input class="num-box" value="{{item.num2}}" data-index="{{index}}" />
+    </view>
+    <!-- 复选框组 -->
+    <checkbox-group bindchange="onCheckboxGroupChange" data-index="{{index}}">
+      <checkbox class="checkbox" checked="{{item.checked}}" data-index="{{index}}" />
+    </checkbox-group>
+  </view>
+</view>
+
+<view class="container_3">
+  <view class="input_hui">
+    <!-- ben 显示框 -->
+    <view class="display_box">{{ben}}</view>
+    <!-- 减少按钮 -->
+    <button class="btn_hui" bindtap="decrease_hui">-</button>
+    <!-- 发出输入框 -->
+    <input class="num_hui" value="{{value3}}" bindinput="onNumInput3" style="color: {{value3Color}}"/>
+    <!-- 增加按钮 -->
+    <button class="btn_hui" bindtap="increase_hui">+</button>
+    <!-- cha 显示框 -->
+    <view class="display_box">{{han}}</view>
+  </view>
+  <!-- 第二行：复制按钮 -->
+  <view class="copy_row">
+    <view class="display_box ">{{cha}}</view>
+    <button class="btn_copy" bindtap="copyValue">复制</button>
+  </view>
+  
+</view>

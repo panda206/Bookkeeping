@@ -1,0 +1,309 @@
+/* 日期选择器的样式 */
+.picker {
+  text-align: right;
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 0px; /* 设置与下一个元素之间的距离 */
+  padding-right: 2%;
+}
+.container {
+  padding-top: 10px;
+}
+/* 粘贴按钮样式 */
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 95%;
+  height: 30px;
+  background-color: #007aff;
+  color: #fff;
+  border-radius: 25px;
+  font-size: 15px;
+  margin-bottom: 20px; /* 按钮与虚拟框间距 */
+}
+/* 粘贴按钮样式 */
+.paste-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 95%;
+  height: 35px;
+  background-color: #007aff;
+  color: #fff;
+  border-radius: 25px;
+  font-size: 15px;
+  position: fixed; /* 固定定位 */
+  bottom: 0px; /* 距离底部10px */
+}
+
+/* 虚拟框样式 */
+.popup {
+  position: fixed;
+  top: 50%; /* 距离顶部 50% */
+  left: 50%; /* 距离左侧 50% */
+  transform: translate(-50%, -50%); /* 使框体自身居中 */
+  width: 90%; /* 宽度 */
+  background-color: #fff; /* 背景颜色 */
+  border-radius: 10px; /* 圆角 */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* 阴影 */
+  z-index: 1000; /* 确保在其他内容上方 */
+  padding: 10px; /* 内边距 */
+}
+/* 弹窗内容 */
+.popup-content-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 复制内容样式 */
+.copied-content {
+  background-color: #f0f0f0;
+  font-size: 15px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  padding: 5px;
+  width: 95%;
+  /* 限制显示最多四行 */
+  display: -webkit-box;
+  -webkit-line-clamp: 4; /* 显示的最大行数 */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis; /* 添加省略号 */
+}
+
+/* 输入框部分 */
+.input-row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%; /* 占满虚拟框的宽度 */
+  margin-bottom: 3px;
+}
+
+/* 输入框部分 */
+.input-container {
+  display: flex; /* 水平排列标签和输入框 */
+  align-items: center; /* 垂直居中 */
+  margin: 5px; /* 每个输入框之间的间距 */
+}
+
+/* 标签样式 */
+.input-label {
+  font-size: 14px;
+  margin-right: 3px; /* 标签与输入框的间距 */
+  text-align: center;
+}
+
+.num-box {
+  width: 30px; /* 设置 Num 输入框宽度 */
+  text-align: center; /* 文本居中 */
+}
+
+.jine-box {
+  width: 90px; /* 设置 Jine 输入框宽度 */
+  text-align: center; /* 文本居中 */
+}
+
+.bishu-box {
+  width: 30px; /* 设置 Bishu 输入框宽度 */
+  text-align: center; /* 文本居中 */
+  margin-right: 5px;
+}
+
+.input-box {
+  height: 20px; /* 设置输入框高度 */
+  border: 0.5px solid rgb(158, 158, 158);
+  background-color: #f0f0f0;
+  border-radius: 8px;
+  padding: 5px;
+  font-size: 14px;
+}
+
+/* 取消和确定按钮的容器 */
+.button-container {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+/* 取消按钮样式 */
+.cancel-button {
+  background-color: #ff4d4f;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-size: 16px;
+  flex: 1;
+  margin-right: 10px;
+  width: 200px;
+}
+
+/* 确定按钮样式 */
+.confirm-button {
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-size: 16px;
+  flex: 1;
+
+}
+.table-shuju-shang {
+  width: 95%; /* 表格宽度 */
+  margin-left: auto; /* 左边距自动 */
+  margin-right: auto; /* 右边距自动 */
+  margin-top: 10px; /* 距离上一个元素的距离，可根据需要调整 */
+  background-color: #ffffff; /* 背景颜色 */
+  border-top-left-radius: 10px;  /* 左下角圆角 */
+  border-top-right-radius: 10px; /* 右下角圆角 */
+}
+.table-row-shuju-shang {
+  display: flex;
+  width: 100%;
+  border-bottom: 1px solid #ccc; /* 底部边框线 */
+}
+.table-cell {
+  flex: 1; /* 每个单元格均分宽度 */
+  text-align: center; /* 文本居中 */
+  /*border: 1px solid #05C160; /* 单元格边框 */
+  padding: 5px 0; /* 垂直内边距 */
+  /* 移除边框样式或设置边框颜色为透明 */
+  border: 1px solid transparent;
+}
+/* 动态颜色 */
+.cha-zero {
+  color: #00b828;
+}
+
+.cha-negative {
+  color: #ee4949;
+}
+.cha-yellow {
+  color: #f8a82f;
+}
+
+.cha-positive {
+  color: black;
+}
+.scrollable-table {
+  width: 95%; /* 表格宽度 */
+  margin-left: auto; /* 左边距自动 */
+  margin-right: auto; /* 右边距自动 */
+  margin-top: 0px; /* 距离上一个元素的距离，可根据需要调整 */
+  background-color: rgba(255, 255, 255, 0.850);
+  max-height: 70vh; /* 可以根据您的实际需要调整这个值 */
+  overflow-y: auto;
+}
+.table-row-shuju {
+  display: flex;
+  width: 100%;
+  position: relative; /* 为伪元素定位提供参考 */
+}
+.row-cha-zero {
+  background-image: linear-gradient(to right, #007bff48, #cdedff8c);
+}
+
+.row-cha-negative {
+  background-image: linear-gradient(to right, #E3000048, #ffc3c348);
+}
+
+.row-cha-positive {
+  color: black;
+}
+
+.table-shuju-xia {
+  width: 95%; /* 表格宽度 */
+  margin-left: auto; /* 左边距自动 */
+  margin-right: auto; /* 右边距自动 */
+  margin-top: 0px; /* 距离上一个元素的距离，可根据需要调整 */
+  background-color: #ffffff; /* 背景颜色 */
+  border-bottom-left-radius: 10px;  /* 左下角圆角 */
+  border-bottom-right-radius: 10px; /* 右下角圆角 */
+}
+.table-row-shuju-xia {
+  display: flex;
+  width: 100%;
+  /*border-bottom: 1px solid #05C160; /* 底部边框线 */
+}
+.table-row-shuju::after {
+  content: ""; /* 生成伪元素 */
+  position: absolute; /* 绝对定位 */
+  left: 80px; /* 设置从右偏移的距离 */
+  bottom: 0; /* 底部对齐 */
+  width: calc(100% - 10px); /* 缩短底部线长度 */
+  border-bottom: 1px solid #ccc; /* 底部边框线 */
+}
+
+/* 人员弹出框样式 */
+.popup-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* 半透明背景 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+  
+}
+
+.popup-content {
+  background-color: #ffffff;
+  padding: 20px;
+  width: 80%; /* 弹出框宽度 */
+  height: 160px;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 0px; /* 行间距 */
+  border-radius: 20px;     /* 设置圆角 */
+}
+
+.popup-row {
+  display: flex;
+  justify-content: space-between; /* 按钮横向均匀分布 */
+}
+
+.popup-btn {
+  width: 18%; /* 每个按钮宽度占父容器的23% */
+  height: 45px; /* 按钮高度 */
+  background-color: #007bff70;
+  color: white;
+  border: none;
+  border-radius: 15px; /* 圆角按钮 */
+  font-size: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.popup-btn[plain] {
+  border: none;
+  background-color: #f0f0f0;
+} 
+.popup-btn.selected {
+  background-color: #007aff; /* 选中时的背景颜色 */
+  color: white; /* 选中时的文字颜色 */
+}
+
+.popup-btn:active {
+  background-color: #007aff; /* 按钮按下时的背景颜色 */
+}
+.cancel-btn {
+  background-color: #f44336;
+  color: white;
+  width: 140px;
+  height: 40px;
+}
+
+.confirm-btn {
+  color: white;
+  width: 140px;
+  height: 40px;
+  background-color: #34cf39;
+}
+

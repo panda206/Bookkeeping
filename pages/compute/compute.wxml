@@ -1,0 +1,15 @@
+<!--pages/compute/compute.wxml-->
+<!-- 日期选择 -->
+<picker mode="date" bindchange="onDateChange" value="{{dateValue}}">
+    <view class="picker">
+      {{dateValue}}
+    </view>
+  </picker>
+  <view class="button-container">
+  <!-- 遍历 facbuttons 数据，动态生成按钮 -->
+  <block wx:for="{{facbuttons}}" wx:key="fac_key">
+    <button class="user-button {{item.isselect ? 'selected' : ''}}" bindtap="handleUserButtonTap" data-key="{{item.fac_key}}">
+      {{item.fac_name}}
+    </button>
+  </block>
+</view>

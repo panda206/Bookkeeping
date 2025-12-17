@@ -1,0 +1,79 @@
+<!--pages/userbill/userbill.wxml-->
+
+<!-- 表tou -->
+<view class="table-shuju-shang-total">
+<view class="table-row-shuju-shang-top" bindtap="ShowchuhuoTable" >
+      <view class="table-cell">
+          <block wx:if="{{yesterday_balance > 0}}">昨日余款</block>
+          <block wx:elif="{{yesterday_balance < 0}}">昨日欠款</block>
+          <block wx:else>昨日清账</block>
+      </view>
+      <view class="table-cell">今日应付</view>
+      <view class="table-cell">今日已付</view>
+      <view class="table-cell">
+          <block wx:if="{{today_balance > 0}}">今日余款</block>
+          <block wx:elif="{{today_balance < 0}}">今日欠款</block>
+          <block wx:else>今日清账</block>
+      </view>
+</view>
+</view>
+<!-- 表尾 -->
+<view class="table-shuju-xia-total">
+<view class="table-row-shuju-xia" bindtap="ShowchuhuoTable">
+        <view class="table-cell">{{yesterday_balance}}</view>
+        <view class="table-cell">{{totalCny}}</view>
+        <view class="table-cell">{{totalValue}}</view>
+        <view class="table-cell">{{today_balance}}</view>
+</view>
+</view>
+<!-- 表tou -->
+<view class="table-shuju-shang">
+<view class="table-row-shuju-shang-top">
+
+      <view class="table-cell">已排：{{totalJine}}</view>
+
+      <view class="table-cell">待排：{{totalCny-yesterday_balance-totalJine}}</view>
+
+</view>
+</view>
+<view class="table {{isshowchuhuoData ? 'showchuhuodata' : ''}}">
+    <block wx:for="{{chuhuoData}}" wx:key="id">
+        <view class="table-row" data-id="{{item.unique_id}}" bindlongpress="onLongPresschuhuo">
+            <view class="table-cell type-name">{{item.type_name}}</view>
+            <view class="table-cell out-quantity">{{item.out_quantity}} w</view>
+            <view class="table-cell price">{{item.price}}</view>
+            <view class="table-cell cny">{{item.cny}}</view>
+            <view class="table-cell fac-name">{{item.fac_name}}</view>
+        </view>
+    </block>
+</view>
+<!-- 表尾 -->
+<view class="table-shuju-xia">
+<view class="table-row-shuju-xia">
+    <view class="table-cell"></view>
+</view>
+</view>
+
+<!-- 表tou -->
+<view class="table-shuju-shang">
+<view class="table-row-shuju-shang-top" bindtap="ShowchuhuoTable">
+      <view class="table-cell total">{{formattedDate}}</view>
+      <view class="table-cell total">{{rowName}} 已付：{{totalValue}}</view>
+
+</view>
+</view>
+<view class="jinhuo-table">
+    <block wx:for="{{jinhuoData}}" wx:key="index">
+        <view class="table-row">
+            <block wx:for="{{item}}" wx:key="index">
+                <view class="table-cell-jinhuo"  data-id="{{item.id}}" bindlongpress="onLongPress" style="color: {{item.color}};">{{item.value}} </view>
+            </block>
+        </view>
+    </block>
+</view>
+<!-- 表尾 -->
+<view class="table-shuju-xia">
+<view class="table-row-shuju-xia">
+    <view class="table-cell"></view>
+</view>
+</view>

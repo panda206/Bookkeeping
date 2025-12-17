@@ -1,0 +1,238 @@
+<!-- 日期选择 -->
+<picker mode="date" bindchange="onDateChange" value="{{dateValue}}">
+    <view class="picker">
+      {{dateValue}}
+    </view>
+  </picker>
+<!-- 屏幕上方的数字显示框 -->
+<view class="input-container">
+  <view class="input-display">
+    <text>{{inputValue}}</text> <!-- 显示输入的数字 -->
+  </view>
+</view>
+
+<!-- 表tou -->
+<view class="table-shuju-shang">
+<view class="table-row-shuju-shang">
+    <view class="table-cell">客户</view>
+    <view class="table-cell">类型</view>
+    <view class="table-cell">数量</view>
+    <view class="table-cell">价格</view>
+    <view class="table-cell">工厂</view>
+</view>
+</view>
+<!-- 登记数据表 -->
+<scroll-view class="scrollable-table" scroll-y style>
+  <block wx:for="{{tableData}}" wx:key="id">
+    <view class="table-row-shuju {{item.isSelected ? 'table-row-selected' : ''}} {{item.isDeleted ? 'table-row-delete' : ''}}" 
+    data-user-key="{{item.user_key}}" bindtap="handleRowClick" 
+    data-name="{{item.name}}">
+      <view class="table-cell" bindlongpress="onLongPress" data-id="{{item.id}}">{{item.name}}</view>
+      <view class="table-cell" bindlongpress="onLongPress" data-id="{{item.id}}">{{item.type}}</view>
+      <view class="table-cell" bindlongpress="onLongPress" data-id="{{item.id}}">{{item.value}}</view>
+      <view class="table-cell" bindlongpress="onLongPress" data-id="{{item.id}}">{{item.price}}</view>
+      <view class="table-cell" bindlongpress="onLongPress" data-id="{{item.id}}">{{item.facname}}</view>
+    </view>
+  </block>
+</scroll-view>
+<!-- 表尾 -->
+<view class="table-shuju-xia">
+<view class="table-row-shuju-xia">
+    <view class="table-cell"></view>
+</view>
+</view>
+<!-- 数字键盘的布局 -->
+<view class="yangshi-keyboard" >
+  <!-- 数字键和特殊功能键 -->
+  <button class="key" plain='true' bindtap="onKeyTap" data-key="7">7</button>
+  <button class="key" plain='true' bindtap="onKeyTap" data-key="8">8</button>
+  <button class="key" plain='true' bindtap="onKeyTap" data-key="9">9</button>
+  <button class="key special" plain='true' bindtap="onKeyTap" bindtouchstart="onTouchStartDelete" data-key="delete">↼</button>
+
+  <button class="key" plain='true' bindtap="onKeyTap" data-key="4">4</button>
+  <button class="key" plain='true' bindtap="onKeyTap" data-key="5">5</button>
+  <button class="key" plain='true' bindtap="onKeyTap" data-key="6">6</button>
+  
+  <button class="key" plain='true' bindtap="onKeyTap" data-key="1">1</button>
+  <button class="key" plain='true' bindtap="onKeyTap" data-key="2">2</button>
+  <button class="key" plain='true' bindtap="onKeyTap" data-key="3">3</button>
+  
+  <button class="key" plain='true' bindtap="onKeyTap" data-key="-">-</button>
+  <button class="key" plain='true' bindtap="onKeyTap" data-key="0">0</button>
+  <button class="key" plain='true' bindtap="onKeyTap" data-key=".">.</button>
+  <button class="key special confirm" bindtap="onKeyTap" data-key="confirm">
+  <view>确</view>
+  <view>认</view>
+  </button> 
+</view>
+
+<!-- 产品弹出框容器 -->
+<view class="popup-container" wx:if="{{showPopup}}">
+  <view class="popup-content">
+    <!-- 第一行 -->
+    <view class="popup-row">
+      <button class="popup-btn  {{selectedKey === '1' ? 'selected' : ''}}" 
+      plain='true' bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="1" data-index="0">{{types[0].name}}</button>
+      <button class="popup-btn {{selectedKey === '2' ? 'selected' : ''}}" 
+      plain='true' bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="2" data-index="1">{{types[1].name}}</button>
+      <button class="popup-btn {{selectedKey === '3' ? 'selected' : ''}}" 
+      plain='true'bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="3" data-index="2">{{types[2].name}}</button>
+      <button class="popup-btn {{selectedKey === '4' ? 'selected' : ''}}" 
+      plain='true'bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="4" data-index="3">{{types[3].name}}</button> 
+    </view>
+    <!-- 第二行 -->
+    <view class="popup-row">
+      <button class="popup-btn {{selectedKey === '5' ? 'selected' : ''}}" 
+      plain='true'bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="5" data-index="4">{{types[4].name}}</button>
+      <button class="popup-btn {{selectedKey === '6' ? 'selected' : ''}}" 
+      plain='true'bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="6" data-index="5">{{types[5].name}}</button>
+      <button class="popup-btn {{selectedKey === '7' ? 'selected' : ''}}" 
+      plain='true'bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="7" data-index="6">{{types[6].name}}</button>
+      <button class="popup-btn {{selectedKey === '8' ? 'selected' : ''}}" 
+      plain='true'bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="8" data-index="7">{{types[7].name}}</button> 
+    </view>
+  <!-- 第三行 -->
+  <view class="popup-row">
+      <button class="popup-btn {{selectedKey === '9' ? 'selected' : ''}}" 
+      plain='true'bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="9" data-index="8">{{types[8].name}}</button>
+      <button class="popup-btn {{selectedKey === '10' ? 'selected' : ''}}" 
+      plain='true'bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="10" data-index="9">{{types[9].name}}</button>
+      <button class="popup-btn {{selectedKey === '11' ? 'selected' : ''}}" 
+      plain='true'bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="11" data-index="10">{{types[10].name}}</button>
+      <button class="popup-btn {{selectedKey === '12' ? 'selected' : ''}}" 
+      plain='true'bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="12" data-index="11">{{types[11].name}}</button>
+      
+    </view>
+  </view>
+</view>
+
+<!-- 人员弹出框容器 -->
+<view class="popup-container" wx:if="{{showUser}}">
+  <view class="popup-content">
+    <!-- 第一行 -->
+    <view class="popup-row">
+      <button class="popup-btn {{selectedUserKey === 'btn1' ? 'selected' : ''}}" 
+      plain='true'bindtap="onUserBtnTap" bindlongtap="onUserBtnLongPress" 
+              data-key="btn1" data-index="0">{{buttons[0].name}}</button>
+      <button class="popup-btn {{selectedUserKey === 'btn2' ? 'selected' : ''}}" 
+      plain='true'bindtap="onUserBtnTap" bindlongtap="onUserBtnLongPress" 
+              data-key="btn2" data-index="1">{{buttons[1].name}}</button>
+      <button class="popup-btn {{selectedUserKey === 'btn3' ? 'selected' : ''}}" 
+      plain='true'bindtap="onUserBtnTap" bindlongtap="onUserBtnLongPress" 
+              data-key="btn3" data-index="2">{{buttons[2].name}}</button>
+      <button class="popup-btn {{selectedUserKey === 'btn4' ? 'selected' : ''}}" 
+      plain='true'bindtap="onUserBtnTap" bindlongtap="onUserBtnLongPress" 
+              data-key="btn4" data-index="3">{{buttons[3].name}}</button>
+      <button class="popup-btn {{selectedUserKey === 'btn5' ? 'selected' : ''}}" 
+      plain='true'bindtap="onUserBtnTap" bindlongtap="onUserBtnLongPress" 
+              data-key="btn5" data-index="4">{{buttons[4].name}}</button>
+    </view>
+    <!-- 第二行 -->
+    <view class="popup-row">
+      <button class="popup-btn {{selectedUserKey === 'btn6' ? 'selected' : ''}}" 
+      plain='true'bindtap="onUserBtnTap" bindlongtap="onUserBtnLongPress" 
+              data-key="btn6" data-index="5">{{buttons[5].name}}</button>
+      <button class="popup-btn {{selectedUserKey === 'btn7' ? 'selected' : ''}}" 
+      plain='true'bindtap="onUserBtnTap" bindlongtap="onUserBtnLongPress" 
+              data-key="btn7" data-index="6">{{buttons[6].name}}</button>
+      <button class="popup-btn {{selectedUserKey === 'btn8' ? 'selected' : ''}}" 
+      plain='true'bindtap="onUserBtnTap" bindlongtap="onUserBtnLongPress" 
+              data-key="btn8" data-index="7">{{buttons[7].name}}</button>
+      <button class="popup-btn {{selectedUserKey === 'btn9' ? 'selected' : ''}}" 
+      plain='true'bindtap="onUserBtnTap" bindlongtap="onUserBtnLongPress" 
+              data-key="btn9" data-index="8">{{buttons[8].name}}</button>
+      <button class="popup-btn {{selectedUserKey === 'btn10' ? 'selected' : ''}}" 
+      plain='true'bindtap="onUserBtnTap" bindlongtap="onUserBtnLongPress" 
+              data-key="btn10" data-index="9">{{buttons[9].name}}</button>
+    </view>
+  </view>
+</view>
+
+<!-- 工厂弹出框容器 -->
+<view class="popup-container" wx:if="{{showFac}}">
+  <view class="popup-content">
+    <!-- 第一行 -->
+    <view class="popup-row">
+      <button class="popup-btn {{selectedFacKey === '1' ? 'selected' : ''}}" 
+      plain='true'bindtap="onFacBtnTap" bindlongtap="onFacBtnLongPress" 
+              data-key="1" data-index="0">{{factorys[0].name}}</button>
+      <button class="popup-btn {{selectedFacKey === '2' ? 'selected' : ''}}" 
+      plain='true'bindtap="onFacBtnTap" bindlongtap="onFacBtnLongPress" 
+              data-key="2" data-index="1">{{factorys[1].name}}</button>
+      <button class="popup-btn {{selectedFacKey === '3' ? 'selected' : ''}}" 
+      plain='true'bindtap="onFacBtnTap" bindlongtap="onFacBtnLongPress" 
+              data-key="3" data-index="2">{{factorys[2].name}}</button>
+      <button class="popup-btn {{selectedFacKey === '4' ? 'selected' : ''}}" 
+      plain='true'bindtap="onFacBtnTap" bindlongtap="onFacBtnLongPress" 
+              data-key="4" data-index="3">{{factorys[3].name}}</button>
+      <button class="popup-btn {{selectedFacKey === '5' ? 'selected' : ''}}" 
+      plain='true'bindtap="onFacBtnTap" bindlongtap="onFacBtnLongPress" 
+              data-key="5" data-index="4">{{factorys[4].name}}</button>
+    </view>
+  </view>
+</view>
+
+<!-- Price虚拟框 -->
+<view class="custom-modal" wx:if="{{showPrice}}">
+  <view class="modal-content">
+    <view style="display: flex; align-items: center; justify-content: center;">
+      <view class="button" bindtap="decreaseValue">-</view>
+      <input class="input-display-price" value="{{Price}}" disabled/>
+      <view class="button" bindtap="increaseValue">+</view>
+    </view>
+  </view>
+</view>
+
+<!-- 修改商品名称的弹出框 -->
+<view class="name-edit-popup" wx:if="{{showNameEditPopup}}">
+  <view class="popup-content-name">
+    <input class="name-input" type="text" value="{{newTypeName}}" bindinput="onNameInputChange" placeholder="请输入新名称" />
+    <view class="popup-buttons">
+      <button class="confirm-btn" bindtap="onConfirmNameChange">确认</button>
+      <button class="cancel-btn" bindtap="onCancelNameChange">取消</button>
+    </view>
+  </view>
+</view>
+<!-- 修改成员名称的弹出框 -->
+<view class="name-edit-popup" wx:if="{{showUserNameEditPopup}}">
+  <view class="popup-content-name">
+    <input class="name-input" type="text" value="{{newButtonName}}" bindinput="onUserNameInputChange" placeholder="请输入新名称" />
+    <view class="popup-buttons">
+      <button class="confirm-btn" bindtap="onConfirmUserNameChange">确认</button>
+      <button class="cancel-btn" bindtap="onCancelUserNameChange">取消</button>
+    </view>
+  </view>
+</view>
+<!-- 修改工厂名称的弹出框 -->
+<view class="name-edit-popup" wx:if="{{showFacNameEditPopup}}">
+  <view class="popup-content-name">
+    <input class="name-input" type="text" value="{{newFactoryName}}" bindinput="onFacNameInputChange" placeholder="请输入新名称" />
+    <view class="popup-buttons">
+      <button class="confirm-btn" bindtap="onConfirmFacNameChange">确认</button>
+      <button class="cancel-btn" bindtap="onCancelFacNameChange">取消</button>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{showX_type}}" class="circle-button-type" bindtap="onCircleButtonTap">
+  <text>×</text>
+</view>
+<view wx:if="{{showX_fac}}" class="circle-button-fac" bindtap="onCircleButtonTap">
+  <text>×</text>
+</view>
+<view wx:if="{{showX_user}}" class="circle-button-user" bindtap="onCircleButtonTap">
+  <text>×</text>
+</view>
+

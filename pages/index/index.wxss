@@ -1,10 +1,192 @@
-/**index.wxss**/
-page {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
+/* pages/index/index.wxss */
+.container {
+  padding: 10px;
+  background-color: rgb(255, 255, 255);
+  margin: 3px;  /* 上下左右都设置为 30px */
+  border-radius: 10px; /* 控制圆角的大小 */
+  
 }
-.scrollarea {
-  flex: 1;
-  overflow-y: hidden;
+.connecting {
+  border-top: 3px solid orange;
+}
+.connection_error {
+  border-top: 3px solid red;
+}
+.connected {
+  border-top: 3px solid rgb(0, 209, 0);
+}
+.input-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* 按钮和文本框分开 */
+  margin-bottom: 0px;
+  width: 100%; /* 确保 input-row 容器占满整行 */
+  
+}
+
+.input-box {
+  flex: 1; /* 让文本框占据剩余空间 */
+  height: 40px;
+  width: 50px; /* 设置文本框的宽度 */
+  text-align: center;
+  border: 1px solid #f0F0F0;
+  margin: 0 10px;
+  border-radius: 10px; /* 控制圆角的大小 */
+  background-color: rgb(238, 238, 238);
+  font-size: 25px;
+}
+
+.btn {
+  width: 40px;
+  height: 35px;
+  background-color: #007aff;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-size: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  font-size: 24px; /* 设置按钮内字体的大小 */
+}
+/* 给按钮之间设置间隔 */
+.input-row .btn:nth-child(3) {
+  margin-right: 10px; /* 第三个按钮的左边距 */
+}
+.input-row .btn:nth-child(4) {
+  margin-left: 10px; /* 第4个按钮的右边距 */
+}
+.container_2 {
+  padding: 10px;
+  background-color: rgb(255, 255, 255);
+  margin: 3px;  /* 上下左右都设置为 30px */
+  border-radius: 10px; /* 控制圆角的大小 */
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;  /* 每行之间的间距 */
+  justify-content: space-between; /* 让每一列的控件分布在两端 */
+}
+
+.text-box {
+  width: 45px;
+  height: 25px;
+  margin-right: 10px;
+  text-align: center;
+  background-color: rgb(238, 238, 238);
+  border-radius: 5px; /* 设置按钮为圆形 */
+}
+.input-with-buttons {
+  display: flex;
+  align-items: center;
+}
+.num-box {
+  width: 60px;
+  height: 25px;
+  text-align: center;
+  margin: 0 10px;
+  border: 1px solid rgb(238, 238, 238);
+  background-color: rgb(238, 238, 238);
+  border-radius: 5px;
+}
+
+.btn_discount {
+  width: 30px;
+  height: 30px;
+  background-color: #007aff;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.checkbox {
+  margin-right: 8px;
+}
+
+.container_3 {
+  padding: 10px;
+  background-color: rgb(255, 255, 255);
+  margin: 3px;  /* 上下左右都设置为 30px */
+  border-radius: 10px; /* 控制圆角的大小 */
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 控制整体输入框和按钮的布局 */
+.input_hui {
+  display: flex;
+  justify-content: center;  /* 水平居中 */
+  align-items: center;      /* 垂直居中 */
+  gap: 10px;                /* 控制按钮与输入框之间的距离 */
+}
+
+/* 输入框样式 */
+.num_hui {
+  height: 40px;
+  width: 100px;  /* 设置文本框的宽度 */
+  text-align: center;
+  border: 1px solid rgb(146, 146, 146);
+  border-radius: 10px;  /* 控制圆角的大小 */
+  background-color: rgb(238, 238, 238);
+  font-size: 25px;
+  
+}
+
+/* 按钮样式 */
+.btn_hui {
+  width: 30px;
+  height: 30px;
+  background-color: #007aff;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 按钮与输入框的间距 */
+.input_hui button {
+  margin-left: 5px; /* 可以根据需要调整按钮与输入框的间距 */
+  margin-right: 5px;
+}
+/* 第二行的复制按钮 */
+.copy_row {
+  margin-top: 18px;  /* 与上一行之间的间距 */
+  display: flex;
+  justify-content: center;  /* 水平居中复制按钮 */
+  align-items: center;      /* 垂直居中复制按钮 */
+  width: 100%;
+}
+.left_display_box {
+  margin-right: 10px;  /* 距离复制按钮的间距 */
+}
+
+.btn_copy {
+  background-color: #007aff;
+  color: white;
+  border: none;
+  padding: 0px 50px;
+  border-radius: 10px;
+  font-size: 16px;
+  flex-grow: 1;  /* 让按钮在剩余空间内居中 */
+  text-align: center;
+  margin-left: 10px;
+  margin-right: 20px;
+}
+
+.display_box {
+  width: 50px;
+  height: 25px;
+  text-align: center;
+  margin: 0 10px;
+  background-color: rgb(238, 238, 238);
+  border-radius: 5px;
 }

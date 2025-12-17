@@ -1,0 +1,92 @@
+<!--pages/bill/bill.wxml-->
+<!-- 日期选择 -->
+<picker mode="date" bindchange="onDateChange" value="{{dateValue}}">
+    <view class="picker">
+      {{dateValue}}
+    </view>
+</picker>
+<!-- 表tou -->
+<view class="table-shuju-shang">
+<view class="table-row-shuju-shang" bindtap="copyRowData">
+      <view class="table-cell-top">昨日余额</view>
+      <view class="table-cell-top">今日应付</view>
+      <view class="table-cell-top">今日已付</view>
+      <view class="table-cell-top">今日余额</view>
+</view>
+</view>
+<view class="table-shuju-xia">
+        <view class="table-row-top" bindtap="copyRowData">
+            <view class="table-cell-top">{{totalStats.yesterday_balance}}</view>
+            <view class="table-cell-top">{{totalStats.total_out}}</view>
+            <view class="table-cell-top">{{totalStats.total_in}}</view>
+            <view class="table-cell-top">{{totalStats.balance}}</view>
+        </view>
+</view>
+
+<!-- 表tou -->
+<view class="table-shuju-shang">
+<view class="table-row-shuju-shang-top">
+      <view class="table-cell">用户</view>
+      <view class="table-cell">昨日余额</view>
+      <view class="table-cell">今日应付</view>
+      <view class="table-cell">今日已付</view>
+      <view class="table-cell">余额</view>
+</view>
+</view>
+<view class="table">
+    <block wx:for="{{tableSums}}" wx:key="id">
+        <view class="table-row" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="handleRowClick">
+            <view class="table-cell">{{item.name}}</view>
+            <view class="table-cell">{{item.yesterday_balance}}</view>
+            <view class="table-cell">{{item.total_out}}</view>
+            <view class="table-cell">{{item.total_in}}</view>
+            <view class="table-cell balance-cell {{item.balance < 0 ? 'negative' : 'positive'}}">
+                {{item.balance}}
+            </view>
+        </view>
+    </block>
+</view>
+<!-- 表尾 -->
+<view class="table-shuju-xia">
+<view class="table-row-shuju-xia">
+    <view class="table-cell"></view>
+</view>
+</view>
+<view class="table-shuju-shang-fac">
+<view class="table-row-shuju-shang" bindtap="copySelectedData">
+      <view class="table-cell-top">{{selectedTotalOutQuantity}}</view>
+</view>
+</view>
+<!-- 表tou -->
+<view class="table-shuju-shang">
+<view class="table-row-shuju-shang-top"  bindtap="copyFacData">
+      <view class="table-cell-fac facname-1">工厂</view>
+      <view class="table-cell-fac quantify-1">总量</view>
+      <view class="table-cell-fac totalcny-1">应付</view>
+      <view class="table-cell"></view>
+</view>
+</view>
+<view class="table">
+  <checkbox-group bindchange="onCheckboxChange">
+    <block wx:for="{{chuhuoSums}}" wx:key="type_key">
+        <view class="table-row-fac"  >
+            <view class="table-cell-fac facname" data-id="{{item.fac_key}}" data-name="{{item.fac_name}}" bindtap="Jumpcalculation">{{item.fac_name}}</view>
+            <view class="table-cell-fac quantify">{{item.total_out_quantity}}</view>
+            <view class="table-cell-fac totalcny">{{item.total_cny}}</view>
+        <view class="table-cell">
+        <checkbox
+        value="{{item.fac_key}}"
+            checked="{{item.isSelected}}"
+            class="checkbox-circle"
+        />
+      </view>
+        </view>
+    </block>
+  </checkbox-group>
+</view>
+<!-- 表尾 -->
+<view class="table-shuju-xia">
+<view class="table-row-shuju-xia">
+    <view class="table-cell"></view>
+</view>
+</view>

@@ -1,0 +1,56 @@
+<!-- 表tou -->
+<view class="table-shuju-shang-selecttotal">
+<view class="table-row-shuju-shang-top">
+      <view class="table-cell-selecttotal">J:{{selectedTotalQuantity}}</view>
+      <view class="table-cell-selecttotal">W:{{selectedTotalDiscount}}</view>
+</view>
+</view>
+<view class="button-container">
+  <!-- 遍历 facbuttons 数据，动态生成按钮 -->
+  <block wx:for="{{facbuttons}}" wx:key="fac_key">
+    <button class="user-button {{item.isselect ? 'selected' : ''}}"  plain='true' bindtap="handleUserButtonTap" data-key="{{item.fac_key}}">
+      {{item.fac_name}}
+    </button>
+  </block>
+</view>
+<!-- 表tou -->
+<view class="table-shuju-shang">
+<view class="table-row-shuju-shang-top">
+      <view class="table-cell"></view>
+      <view class="table-cell"></view>
+      <view class="table-cell"></view>
+      <view class="table-cell"></view>
+      <view class="table-cell"></view>
+</view>
+
+</view>
+<view class="table">
+    <block wx:for="{{tablechuhuoData}}" wx:key="id">
+        <view class="table-row {{item.isselect ? 'selected-row' : ''}}" bindlongpress="onLongPresschuhuo">
+            <view class="table-cell user-name"  data-id="{{item.id}}" bindtap="onRowTap">{{item.user_name}}</view>
+            <view class="table-cell out-quantity"  data-id="{{item.id}}" bindtap="onRowTap">{{item.out_quantity}}</view>
+            <view class="table-cell type-name"  data-id="{{item.id}}" bindtap="onRowTap">{{item.type_name}}</view>
+            <view class="table-cell price"  data-id="{{item.id}}" bindtap="onRowTap">{{item.price}}</view>
+            <view class="table-cell fac-name" bindtap="onDiscountTap" data-id="{{item.id}}">
+                {{item.discount}}
+            </view>
+        </view>
+    </block>
+</view>
+<!-- 表尾 -->
+<view class="table-shuju-xia">
+<view class="table-row-shuju-xia">
+    <view class="table-cell"></view>
+</view>
+</view>
+<!-- 虚拟框 -->
+<view class="modal {{isModalVisible ? 'visible' : 'hidden'}}">
+    <view class="modal-content">
+        <view class="discount-row">
+            <button class="circle-btn" bindtap="decreaseDiscount">-</button>
+            <view class="discount-value">{{currentDiscount}}</view>
+            <button class="circle-btn" bindtap="increaseDiscount">+</button>
+        </view>
+        <button class="close-btn" bindtap="closeModal">关闭</button>
+    </view>
+</view>

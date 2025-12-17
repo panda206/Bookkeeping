@@ -1,0 +1,210 @@
+/* pages/compute/compute.wxss */
+/* 日期选择器的样式 */
+/* 按钮容器样式 */
+.button-container {
+  display: flex;
+  flex-wrap: wrap; /* 自动换行 */
+  justify-content: center; /* 居中排列 */
+  gap: 10px; /* 按钮间距 */
+  padding: 5px;
+  margin-top: 10px;
+  margin-left: 10px;
+  margin-right: 10px;
+  background-color: rgb(255, 255, 255);
+  border-radius: 25px;
+}
+
+/* 按钮样式 */
+.user-button {
+  background-color: #f0f0f0;
+  color: rgb(131, 131, 131);
+  padding: 0px 12px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  text-align: center;
+}
+.user-button[plain] {
+  border: none;
+  background-color: #f0f0f0;
+}
+
+.user-button.selected {
+  background-color: #007aff; /* 改变选中按钮的颜色 */
+  color: white;
+}
+.table-shuju-shang {
+  width: 95%; /* 表格宽度 */
+  margin-left: auto; /* 左边距自动 */
+  margin-right: auto; /* 右边距自动 */
+  margin-top: 0px; /* 距离上一个元素的距离，可根据需要调整 */
+  background-color: #007aff; /* 背景颜色 */
+  border-top-left-radius: 10px;  /* 左下角圆角 */
+  border-top-right-radius: 10px; /* 右下角圆角 */
+  color: #1C1C1C;
+}
+.table-shuju-shang-selecttotal {
+  width: 95%; /* 表格宽度 */
+  justify-content: center; /* 水平居中 */
+  align-items: center; /* 垂直居中 */
+  margin-left: auto; /* 左边距自动 */
+  margin-right: auto; /* 右边距自动 */
+  margin-top: 0px; /* 距离上一个元素的距离，可根据需要调整 */
+  background-color: #007aff; /* 背景颜色 */
+  border-radius: 20px;
+  color: #1C1C1C;
+}
+.table-row-shuju-shang-top {
+  display: flex;
+  width: 100%;
+  margin-top: 10px; /* 距离上一个元素的距离，可根据需要调整 */
+  
+}
+.table-cell {
+  /*flex: 1; /* 每个单元格均分宽度 */
+  text-align: center; /* 文本居中 */
+  /*border: 1px solid #05C160; /* 单元格边框 */
+  padding: 3px 0; /* 垂直内边距 */
+  /* 移除边框样式或设置边框颜色为透明 */
+  border: 1px solid transparent;
+
+}
+.table-cell-selecttotal {
+  flex: 1; /* 每个单元格均分宽度 */
+  text-align: center; /* 文本居中 */
+  /*border: 1px solid #05C160; /* 单元格边框 */
+  padding: 3px 0; /* 垂直内边距 */
+  /* 移除边框样式或设置边框颜色为透明 */
+  border: 1px solid transparent;
+  color: white;
+}
+.table {
+  display: flex;
+  flex-direction: column;
+  width: 95%; /* 表格宽度 */
+  margin-left: auto; /* 左边距自动 */
+  margin-right: auto; /* 右边距自动 */
+  margin-top: 0px; /* 距离上一个元素的距离，可根据需要调整 */
+  background-color: #ffffff; /* 背景颜色 */
+  font-size: 15px;
+}
+.table-row {
+  display: flex;
+  flex-direction: row;
+  padding: 0px;
+  border-bottom: 0.5px solid #007bff6c
+}
+.table-row.selected-row {
+  background-color: #d6f0ff; /* 选中行的背景色 */
+  color: #0056b3; /* 选中行的文字颜色 */
+}
+.table-shuju-xia {
+  width: 95%; /* 表格宽度 */
+  margin-left: auto; /* 左边距自动 */
+  margin-right: auto; /* 右边距自动 */
+  margin-top: 0px; /* 距离上一个元素的距离，可根据需要调整 */
+  background-color: #007aff; /* 背景颜色 */
+  border-bottom-left-radius: 10px;  /* 左下角圆角 */
+  border-bottom-right-radius: 10px; /* 右下角圆角 */
+  color: #1C1C1C;
+}
+.table-cell.user-name {
+  text-align: right; /* 文本居中 */
+  width: 40px;
+}
+.table-cell.out-quantity {
+  text-align: right; /* 文本居中 */
+  width: 120px;
+}
+.table-cell.type-name {
+  text-align: center; /* 文本居中 */
+  width: 60px;
+}
+.table-cell.price {
+  text-align: center; /* 文本居中 */
+  width: 60px;
+  font-style: italic; /* 设置斜体 */
+}
+.table-cell.fac-name {
+  text-align: center; /* 文本居中 */
+  width: 80px;
+  color: #007aff;
+}
+.modal {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50%;
+  height:12%;
+  padding: 20px;
+  background-color: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  border-radius: 20px;
+  display: none;
+}
+.modal.visible {
+  display: block;
+}
+.modal.hidden {
+  display: none;
+}
+.modal-content {
+  text-align: center;
+}
+
+.discount-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0px 0;
+}
+
+.discount-value {
+  font-size: 20px;
+  margin: 0 10px;
+  width: 80px; /* 设置宽度以保持布局一致 */
+  text-align: center;
+  background-color: #f0f0f0;
+  border-radius: 5px;
+}
+
+.circle-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #007aff; /* 按钮背景色 */
+  color: white;
+  font-size: 20px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.circle-btn:active {
+  background-color: #0051a3; /* 按下按钮时的颜色 */
+}
+
+.close-btn {
+  margin-top: 20px;
+  padding: 0px 0px;
+  background-color: #007aff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  height: 40px;
+}
+
+.close-btn:active {
+  background-color: #007bff77; /* 按下关闭按钮时的颜色 */
+}
+
+
+
+
+
