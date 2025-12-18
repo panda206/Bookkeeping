@@ -90,3 +90,9 @@
     <view class="table-cell"></view>
 </view>
 </view>
+
+<view class="table-shuju-shang-over">
+<view class="table-row-shuju-shang-over" bindtap="Jumpoverdata">
+      <view class="table-cell-top-over">总待追：{{totalOverValue}}</view>
+</view>
+</view>

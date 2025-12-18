@@ -59,7 +59,6 @@
   display: flex;
   width: 100%;
   margin-top: 10px; /* 距离上一个元素的距离，可根据需要调整 */
-  
 }
 .table-cell {
   /*flex: 1; /* 每个单元格均分宽度 */
@@ -68,7 +67,6 @@
   padding: 3px 0; /* 垂直内边距 */
   /* 移除边框样式或设置边框颜色为透明 */
   border: 1px solid transparent;
-
 }
 .table-cell-selecttotal {
   flex: 1; /* 每个单元格均分宽度 */

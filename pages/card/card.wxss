@@ -6,37 +6,150 @@
   margin-bottom: 0px; /* 设置与下一个元素之间的距离 */
   padding-right: 2%;
 }
+/* 键盘样式 ------------------------------------------oooooooooo----------------------------------------*/
+.yangshi-keyboard {
+  position: fixed; /* 设置为固定定位 */
+  bottom: 0; /* 键盘固定在屏幕底部 */
+  left: 50%; /* 左边界从50%开始，配合transform来真正居中 */
+  transform: translateX(-50%); /* 利用translateX(-50%)将其从中心位置平移，保证完全居中 */
+  width: 95%; /* 宽度为屏幕的90% */
+  display: grid; /* 使用网格布局 */
+  grid-template-columns: repeat(4, 1fr); /* 四列等宽 */
+  gap: 5px; /* 设置键与键之间的间距 */
+  background-color: #f0f0f0;
+  z-index: 100;
+  padding: 10px 0; /* 给键盘上下留一些空间 */
+  border-radius: 20px;     /* 设置圆角 */
+  
+}
+
+.key {
+  max-width: 95px;
+  width: 21vw !important; /* 各键宽度根据屏幕自动调整 */
+  height: 55px; /* 可以根据需要调整按键高度 */
+  gap: 5px; /* 设置键与键之间的间距 */
+  background-color: #ffffff; /* 设置背景色，颜色为浅灰白色 */
+  color: #000000; /*文字颜色*/
+  /* 添加其他样式，如边框、背景色、字体大小等 */
+  font-size: 30px; /* 设置文字字体大小为16像素，可以根据需要调整 */
+  font-family: '微软雅黑', sans-serif; /* 设置文字字体为微软雅黑，如已在系统中安装了该字体 */
+  font-weight: normal; /* 取消加粗 */
+  display: flex;           /* 启用 flexbox 布局 */
+  justify-content: center; /* 水平居中对齐 */
+  align-items: center;     /* 垂直居中对齐 */
+  border-radius: 20px;     /* 设置圆角 */
+  outline: none !important;           /* 移除外部轮廓 */
+
+}
+.key[plain]{
+  border: none;
+  background-color: #ffffff; /* 设置背景色，颜色为浅灰白色 */
+}
+/* 按键被按下时的样式 */
+.key:active {
+  background-color: #007aff; /* 按键被按下时的背景色 */
+  color: #ffffff; /* 按键被按下时的文字颜色 */
+  outline: none;        /* 移除外部轮廓 */
+  box-shadow: none;     /* 移除阴影 */
+}
+.key.special {
+  grid-column: span 1; /* 特殊键（删除和确定）跨越两列 */
+  background-color: #3b9aff; /* 设置背景色，颜色为浅灰白色 */
+  /* 根据需要添加其他特殊样式 */
+}
+.key.special:active {
+  background-color: #007aff; /* 按键被按下时的背景色 */
+  color: #ffffff; /* 按键被按下时的文字颜色 */
+}
+.key.special.confirm {
+  grid-column: 4 / 5; /* 确定键占据第四列 */
+  grid-row: 2 / 5;    /* 确定键从第二行开始，延伸到第五行（即覆盖第二、三、四行） */
+  height: 100%;   /* 调整高度以填满其网格区域 */
+  display: flex;       /* 使用弹性盒子布局 */
+  align-items: center; /* 垂直居中 */
+  justify-content: center; /* 水平居中 */
+  flex-direction: column; /* 子项垂直排列 */
+  background-color: #007aff; /* 设置背景色，颜色为浅灰白色 */
+  color: #ffffff; /*文字颜色*/
+}
+
+.key.special.confirm:active {
+  background-color: #5eabfd; /* 按键被按下时的背景色 */
+  color: rgb(255, 255, 255); /* 按键被按下时的文字颜色 */
+}
 .container {
   padding-top: 10px;
 }
-/* 粘贴按钮样式 */
-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 95%;
-  height: 30px;
-  background-color: #007aff;
-  color: #fff;
-  border-radius: 25px;
-  font-size: 15px;
-  margin-bottom: 20px; /* 按钮与虚拟框间距 */
-}
+
 /* 粘贴按钮样式 */
 .paste-button {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 95%;
+  width: 45%; /* 每个按钮占宽度的 45% */
   height: 35px;
   background-color: #007aff;
   color: #fff;
   border-radius: 25px;
   font-size: 15px;
-  position: fixed; /* 固定定位 */
-  bottom: 0px; /* 距离底部10px */
 }
-
+.paste-button[plain] {
+  border: none;
+  background-color: #007aff;
+  color: #fff;
+}
+.paste-button:active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45%; /* 每个按钮占宽度的 45% */
+  height: 35px;
+  background-color: #93c5fa;
+  color: #007aff;
+  border-radius: 25px;
+  font-size: 15px;
+}
+.button-row {
+  display: flex; /* 使用 Flex 布局 */
+  justify-content: space-between; /* 两个按钮之间保持间距 */
+  align-items: center; /* 垂直居中对齐 */
+  width: 100%; /* 容器宽度占满 */
+  position: fixed; /* 固定在页面底部 */
+  bottom: 20px; /* 距离页面底部的间距 */
+  padding: 0 5%; /* 左右间距 */
+}
+/* 排序按钮样式 */
+.sort-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25%; /* 每个按钮占宽度的 45% */
+  height: 35px;
+  background-color: #ffffff; /* 橙色背景 */
+  color: rgb(0, 0, 0);
+  border-radius: 25px;
+  font-size: 15px;
+}
+.sort-button[plain]{
+  border: none;
+  background-color: #ffffff; /* 橙色背景 */
+}
+/* 排序按钮样式 */
+.copy-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25%; /* 每个按钮占宽度的 45% */
+  height: 35px;
+  background-color: #ffffff; /* 橙色背景 */
+  color: rgb(0, 0, 0);
+  border-radius: 25px;
+  font-size: 15px;
+}
+.copy-button[plain]{
+  border: none;
+  background-color: #ffffff; /* 橙色背景 */
+}
 /* 虚拟框样式 */
 .popup {
   position: fixed;
@@ -124,11 +237,17 @@ button {
 .button-container {
   display: flex;
   justify-content: space-between;
-  margin-top: 20px;
+  text-align: center; /* 文本居中 */
+  margin-top: 10px;
+  margin-bottom: 5px;
+  
 }
 
 /* 取消按钮样式 */
 .cancel-button {
+  display: flex; /* 使用 flex 布局 */
+  align-items: center; /* 垂直居中 */
+  justify-content: center; /* 水平居中 */
   background-color: #ff4d4f;
   color: white;
   border: none;
@@ -138,16 +257,22 @@ button {
   flex: 1;
   margin-right: 10px;
   width: 200px;
+  height: 30px;
+
 }
 
 /* 确定按钮样式 */
 .confirm-button {
+  display: flex; /* 使用 flex 布局 */
+  align-items: center; /* 垂直居中 */
+  justify-content: center; /* 水平居中 */
   background-color: #4caf50;
   color: white;
   border: none;
   border-radius: 5px;
   padding: 10px 20px;
   font-size: 16px;
+  height: 30px;
   flex: 1;
 
 }
@@ -164,6 +289,20 @@ button {
   display: flex;
   width: 100%;
   border-bottom: 1px solid #ccc; /* 底部边框线 */
+}
+.table-shuju-shang-arrange {
+  width: 95%; /* 表格宽度 */
+  margin-left: auto; /* 左边距自动 */
+  margin-right: auto; /* 右边距自动 */
+  margin-top: 10px; /* 距离上一个元素的距离，可根据需要调整 */
+  background-color: #007aff; /* 背景颜色 */
+  border-radius: 10px;  /* 左下角圆角 */
+  color: #ffffff;
+
+}
+.table-row-shuju-shang-arrange {
+  display: flex;
+  width: 100%;
 }
 .table-cell {
   flex: 1; /* 每个单元格均分宽度 */
@@ -188,6 +327,10 @@ button {
 .cha-positive {
   color: black;
 }
+
+.num {
+  color: #007aff;
+}
 .scrollable-table {
   width: 95%; /* 表格宽度 */
   margin-left: auto; /* 左边距自动 */
@@ -209,7 +352,9 @@ button {
 .row-cha-negative {
   background-image: linear-gradient(to right, #E3000048, #ffc3c348);
 }
-
+.row-Cancel {
+  background-image: linear-gradient(to right, #e78b0148, #fce5a548);
+}
 .row-cha-positive {
   color: black;
 }
@@ -262,6 +407,7 @@ button {
   flex-direction: column;
   gap: 0px; /* 行间距 */
   border-radius: 20px;     /* 设置圆角 */
+  
 }
 
 .popup-row {
@@ -280,6 +426,7 @@ button {
   display: flex;
   justify-content: center;
   align-items: center;
+  margin-top: 12px;
 }
 .popup-btn[plain] {
   border: none;
@@ -306,4 +453,65 @@ button {
   height: 40px;
   background-color: #34cf39;
 }
-
+.custom-modal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center; /* 文字居中 */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.1); /* 半透明遮罩 */
+  z-index: 10; /* 高于键盘的z-index */
+}
+.modal-content {
+  display: flex;
+  flex-direction: column; /* 纵向排列内容 */
+  align-items: center; /* 子项水平居中 */
+  justify-content: center; /* 子项垂直居中 */
+  background-color: white;
+  padding: 15px;
+  padding-right: 20px;
+  padding-left: 20px;
+  border-radius: 20px;
+  width: 50%;  /* 调整为所需的宽度 */
+  height: auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* 可选的阴影效果 */
+}
+.input-display-cardid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 12px; /* 在文字和输入之间添加一些空间 */
+  padding: 10px;
+  height: 25px;
+  width: 80%;
+  background-color: #f0f0f0; /* 背景色 */
+  border-radius: 20px; /* 圆角边框 */
+  text-align: center; /* 文字居中 */
+  font-size: 25px;
+}
+checkbox .wx-checkbox-input {
+	width: 40rpx;
+	height: 40rpx;
+	border-radius: 50%;
+}
+/*checkbox选中后样式  */
+checkbox .wx-checkbox-input.wx-checkbox-input-checked {
+  background: #007aff;
+  border-color:#007aff;
+}
+/*checkbox选中后图标样式  */
+checkbox .wx-checkbox-input.wx-checkbox-input-checked::before {
+  width: 20rpx;
+  height: 20rpx;  
+  line-height: 20rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #fff;
+  background: transparent;
+  transform: translate(-50%, -50%) scale(1);
+  -webkit-transform: translate(-50%, -50%) scale(1);
+}

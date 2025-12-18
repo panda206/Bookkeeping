@@ -79,7 +79,7 @@
   border-radius: 20px; /* 容器圆角 */
   margin-left: 10px; /* 容器的外边距 */
   margin-right: 10px; /* 容器的外边距 */
-  height: 60px; /* 设置容器高度 */
+  height: 55px; /* 设置容器高度 */
   margin-top: 0px; /* 设置与上一个元素之间的距离 */
 }
 
@@ -91,7 +91,7 @@
   font-size: 40px;
   text-align: center;
   background-color: #ffffff;
-  border-radius: 20px;
+  border-radius: 15px;
   margin-bottom: 0px; /* 设置与下一个元素之间的距离 */
   border: 1px solid #ccc;
   width: 96%;
@@ -234,7 +234,7 @@
   margin-right: auto; /* 右边距自动 */
   margin-top: 0px; /* 距离上一个元素的距离，可根据需要调整 */
   background-color: rgba(255, 255, 255, 0.850);
-  max-height: 42vh; /* 可以根据您的实际需要调整这个值 */
+  max-height: 43vh; /* 可以根据您的实际需要调整这个值 */
   overflow-y: auto;
 }
 .table-row-shuju-shang {

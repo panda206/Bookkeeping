@@ -30,9 +30,9 @@
 <view class="table-shuju-shang">
 <view class="table-row-shuju-shang-top">
 
-      <view class="table-cell">已排：{{totalJine}}</view>
+      <view class="table-cell">已排：{{totalarrange}}</view>
 
-      <view class="table-cell">待排：{{totalCny-yesterday_balance-totalJine}}</view>
+      <view class="table-cell">待排：{{totalCny-yesterday_balance-totalarrange}}</view>
 
 </view>
 </view>
@@ -58,7 +58,8 @@
 <view class="table-shuju-shang">
 <view class="table-row-shuju-shang-top" bindtap="ShowchuhuoTable">
       <view class="table-cell total">{{formattedDate}}</view>
-      <view class="table-cell total">{{rowName}} 已付：{{totalValue}}</view>
+      <view class="table-cell total">{{rowName}}{{rowName}}{{rowName}}</view>
+      <view class="table-cell total"> 已付：{{totalValue}}</view>
 
 </view>
 </view>

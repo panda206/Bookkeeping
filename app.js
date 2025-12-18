@@ -5,6 +5,7 @@ App({
     buttons: [],  // 按钮列表    
     factorys: [],  // 按钮列表 
     cardData:[], 
+    totalStats: ""
   },
   onLaunch: function () {
     // 小程序初始化时执行的代码

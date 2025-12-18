@@ -50,7 +50,69 @@ Page({
   },
   onShow() {
     this.fetchChuhuoData();
+    this.fetchOverData();
 
+  },
+  fetchOverData: function (){
+    wx.request({
+      url: 'https://whitepanda.cn/getAllOverData', // 替换为实际的 API URL
+      method: 'GET',
+      success: (res) => {
+        console.log('获取数据响应:', res);
+        if (res.statusCode === 200 && res.data.message === '获取数据成功') {
+          // 处理返回的数据
+          const allData = res.data.data; // 这里是所有的数据
+          // 计算所有数据中 value 字段的绝对值总和
+          const totalOverValue = allData.reduce((sum, item) => {
+            return sum + Math.abs(Number(item.value)); // 计算 value 的绝对值并累加
+          }, 0);
+          console.log('获取到的所有数据:', allData);
+          // 将获取的数据保存到页面数据中，显示在列表或其他视图中
+          this.setData({
+            overDataList: allData, // 假设你用 overDataList 存储所有数据
+            totalOverValue: totalOverValue,
+          });
+        } else {
+          wx.showToast({
+            title: '获取数据失败，请重试',
+            icon: 'none',
+          });
+        }
+      },
+      fail: (error) => {
+        console.error('请求失败:', error);
+        wx.showToast({
+          title: '请求失败',
+          icon: 'none',
+        });
+      }
+    });
+    
+  },
+  // 点击行，跳转到新的页面并传递数据
+  Jumpoverdata: function() {
+    const { overDataList } = this.data
+    overDataList.forEach(item => {
+      if (item.notes) {
+        item.notes = item.notes.replace(/[\n\r]/g, ''); // 清理换行符和回车符
+      }
+    });
+    console.log("清理后的数据:", overDataList);
+    wx.showLoading({
+      title: '加载中...', // 显示加载中的提示
+    });
+    
+    // 跳转到新的页面，并将 overDataList 数据传递过去
+    wx.navigateTo({
+      url: '/pages/overdata/overdata?overDataList=' + JSON.stringify(overDataList),
+      success: () => {
+        wx.hideLoading(); // 跳转成功后隐藏加载提示
+      },
+      fail: (err) => {
+        console.error('跳转失败:', err);
+        wx.hideLoading(); // 跳转失败后隐藏加载提示
+      }
+    });
   },
   fetchChuhuoData: function () {
     const { dateValue } = this.data;
@@ -243,11 +305,14 @@ Page({
       totals.balance += item.balance;
       return totals;
   }, { total_out: 0, total_in: 0, yesterday_balance: 0, balance: 0 });
+    const app = getApp(); // 获取全局 App 实例
+    app.globalData.totalStats = totalStats;
     this.setData({
        tableSums: filteredSums, // 设置到小程序的 data 中
        totalStats,
     });
     console.log("tableSums",this.data.tableSums)
+    console.log("totalStats",this.data.totalStats)
     return sums;
   },
   calculateChuhuoSums(chuhuoData) {
@@ -458,7 +523,7 @@ Jumpcalculation: function (e) {
   //  mask: true // 防止触摸事件
   //});
   wx.navigateTo({
-    url: `/pages/calculation/calculation?chuhuoData=${JSON.stringify(chuhuoData)}&rowId=${JSON.stringify(rowId)}&rowName=${JSON.stringify(rowName)}`
+    url: `/pages/calculation/calculation?chuhuoData=${JSON.stringify(chuhuoData)}&rowId=${JSON.stringify(rowId)}&rowName=${JSON.stringify(rowName)}&dateValue=${JSON.stringify(dateValue)}`
   });
   // 调用服务器接口获取数据
   //this.fetchDataFromServer(rowId, dateValue, rowName);
@@ -466,12 +531,7 @@ Jumpcalculation: function (e) {
 copyRowData() {
   const { totalStats } = this.data
   console.log("totalStats",totalStats)
-  const dataToCopy = `
-  昨日余额: ${totalStats.yesterday_balance}
-  今日应付: ${totalStats.total_out}
-  今日已付: ${totalStats.total_in}
-  今日余额: ${totalStats.balance}
-  `;
+  const dataToCopy = `昨日余额: ${totalStats.yesterday_balance}\n今日应付: ${totalStats.total_out}\n今日已付: ${totalStats.total_in}\n今日余额: ${totalStats.balance}`;
 
   wx.setClipboardData({
     data: dataToCopy,

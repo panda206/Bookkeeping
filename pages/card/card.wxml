@@ -5,6 +5,14 @@
     </view>
   </picker>
 <!-- 表tou -->
+<view class="table-shuju-shang-arrange">
+<view class="table-row-shuju-shang-arrange" bindtap="copyTotals" >
+    <view class="table-cell">已排: {{arrange}}</view>
+    <view class="table-cell">还需: {{needarrange}}</view>
+</view>
+</view>
+
+<!-- 表tou -->
 <view class="table-shuju-shang">
 <view class="table-row-shuju-shang">
     <view class="table-cell">编号</view>
@@ -12,18 +20,25 @@
     <view class="table-cell">笔数</view>
     <view class="table-cell">未付</view>
     <view class="table-cell">客户</view>
+    <view class="table-cell">处理</view>
 </view>
 </view>
 
 <!-- 登记数据表 -->
 <scroll-view class="scrollable-table" scroll-y style>
   <block wx:for="{{cardData}}" wx:key="id" >
-    <view class="table-row-shuju {{item.cha === 0 ? 'row-cha-zero' : (item.cha < 0 ? 'row-cha-negative' : 'row-cha-positive')}}"   data-id="{{item.user_key}}" bindtap="handleRowClick" >
-      <view class="table-cell" bindlongpress="onLongPress" data-unique-id="{{item.unique_id}}">{{item.num}}</view>
+    <view class="table-row-shuju {{item.isCancel ? 'row-Cancel' : (item.cha === 0 ? 'row-cha-zero' : (item.cha < 0 ? 'row-cha-negative' : 'row-cha-positive'))}}" data-id="{{item.user_key}}"   data-id="{{item.user_key}}" >
+      <view class="table-cell num" bindtap="onNumClick" data-num="{{item.num}}" bindlongpress="onCardCancel" data-cardcancel="{{item.isCancel}}" data-unique-id="{{item.unique_id}}">{{item.num}}</view>
       <view class="table-cell" bindlongpress="onLongPress" data-unique-id="{{item.unique_id}}">{{item.jine}}</view> 
       <view class="table-cell" bindtap="onCopyValueArray" bindlongpress="onLongPress" data-unique-id="{{item.unique_id}}">{{item.bishu}}</view>
       <view class="table-cell {{item.cha === 0 ? 'cha-zero' : (item.cha < 0 ? 'cha-negative' : (item.cha > 0 && item.cha < item.jine ? 'cha-yellow' : 'cha-positive'))}}" bindlongpress="onLongPress" data-unique-id="{{item.unique_id}}">{{item.cha}}</view>
-      <view class="table-cell" bindtap="onUserNameClick" data-unique-id="{{item.unique_id}}">{{item.user_name}}</view>
+      <view class="table-cell" bindtap="onUserNameClick" bindlongpress="onUserCopy" data-userkey="{{item.user_key}}" data-username="{{item.user_name}}" data-unique-id="{{item.unique_id}}">{{item.user_name}}</view>
+      <!-- 添加 checkbox-group 包裹复选框 -->
+     <view class="table-cell checkbox-cell">
+        <checkbox-group bindchange="onCheckboxChange" data-uniqueid="{{item.unique_id}}">
+          <checkbox class="checkbox" data-unique-id="{{item.unique_id}}" value="{{item.unique_id}}" checked="{{item.isDeal}}" />
+        </checkbox-group>
+       </view> 
     </view>
   </block>
 </scroll-view>
@@ -34,8 +49,14 @@
 </view>
 </view>
 <view class="container">
-  <!-- 粘贴按钮 -->
-  <button class="paste-button" bindtap="onButtonClick">粘贴并识别</button>
+  <view class="button-row">
+    <!-- 排序按钮 -->
+    <button class="copy-button" plain='true' bindtap="onCopyCancelData">复制退货</button>
+    <!-- 排序按钮 -->
+    <button class="sort-button" plain='true' bindtap="onSortButtonClick">表格排序{{sort}}</button>
+    <!-- 粘贴按钮 -->
+    <button class="paste-button" plain='true' bindtap="onButtonClick">粘贴并识别</button>
+  </view>
 
   <!-- 虚拟框 -->
   <view wx:if="{{showPopup}}" class="popup">
@@ -157,4 +178,36 @@
       <button class="popup-btn confirm-btn" plain="true" bindtap="onConfirmTap_2">确认</button>
     </view>
   </view>
+</view>
+<!-- cardId值虚拟框 -->
+<view class="custom-modal" hidden="{{!showcardId}}">
+  <view class="modal-content">
+    <text>请输入编号:</text> 
+    <text class="input-display-cardid">{{num}}</text>
+    <!-- 其他模拟框内容，如确认按钮等 -->
+  </view>
+</view>
+<!-- 数字键盘的布局 -->
+<view class="yangshi-keyboard" hidden="{{!showkeyboard}}">
+  <!-- 数字键和特殊功能键 -->
+  <button class="key" plain='true' bindtap="onKeyTap" data-key="7">7</button>
+  <button class="key" plain='true' bindtap="onKeyTap" data-key="8">8</button>
+  <button class="key" plain='true' bindtap="onKeyTap" data-key="9">9</button>
+  <button class="key special" plain='true' bindtap="onKeyTap" bindtouchstart="onTouchStartDelete" data-key="delete">↼</button>
+
+  <button class="key" plain='true' bindtap="onKeyTap" data-key="4">4</button>
+  <button class="key" plain='true' bindtap="onKeyTap" data-key="5">5</button>
+  <button class="key" plain='true' bindtap="onKeyTap" data-key="6">6</button>
+  
+  <button class="key" plain='true' bindtap="onKeyTap" data-key="1">1</button>
+  <button class="key" plain='true' bindtap="onKeyTap" data-key="2">2</button>
+  <button class="key" plain='true' bindtap="onKeyTap" data-key="3">3</button>
+  
+  <button class="key" plain='true' bindtap="onKeyTap" data-key="-">-</button>
+  <button class="key" plain='true' bindtap="onKeyTap" data-key="0">0</button>
+  <button class="key" plain='true' bindtap="onKeyTap" data-key=".">.</button>
+  <button class="key special confirm" plain='true' bindtap="onKeyTap" data-key="confirm">
+  <view>确</view>
+  <view>认</view>
+  </button> 
 </view>

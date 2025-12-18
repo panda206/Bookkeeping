@@ -23,7 +23,16 @@
   margin-left: auto; /* 左边距自动 */
   margin-right: auto; /* 右边距自动 */
   margin-top: 10px; /* 距离上一个元素的距离，可根据需要调整 */
-  background-color: #004896; /* 背景颜色 */
+  background-color: #007aff; /* 背景颜色 */
+  border-radius: 10px;  /* 左下角圆角 */
+  color: #ffffff;
+}
+.table-shuju-shang-over {
+  width: 95%; /* 表格宽度 */
+  margin-left: auto; /* 左边距自动 */
+  margin-right: auto; /* 右边距自动 */
+  margin-top: 10px; /* 距离上一个元素的距离，可根据需要调整 */
+  background-color: #11c4d4; /* 背景颜色 */
   border-radius: 10px;  /* 左下角圆角 */
   color: #ffffff;
 }
@@ -38,6 +47,11 @@
   color: #ffffff;
 }
 .table-row-shuju-shang {
+  display: flex;
+  width: 100%;
+  margin-top: 0px; /* 距离上一个元素的距离，可根据需要调整 */
+}
+.table-row-shuju-shang-over {
   display: flex;
   width: 100%;
   margin-top: 0px; /* 距离上一个元素的距离，可根据需要调整 */
@@ -89,6 +103,12 @@
 }
 
 .table-cell-top {
+  flex: 1; /* 每个单元格均分宽度 */
+  text-align: center; /* 文本居中 */
+  padding: 5px 0; /* 垂直内边距 */
+
+}
+.table-cell-top-over {
   flex: 1; /* 每个单元格均分宽度 */
   text-align: center; /* 文本居中 */
   padding: 5px 0; /* 垂直内边距 */

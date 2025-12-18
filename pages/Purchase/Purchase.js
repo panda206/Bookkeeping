@@ -15,7 +15,9 @@ Page({
     selectedButtonIndex: null, // 当前长按的按钮索引
     isDeleted: false,
     isSelected:false,
-    
+    borderColor:'#f0f0f0',
+    symbol : '',
+    numHeight: 40, // 默认高度
     buttons: [  // 按钮列表
       { key: "btn1", name: "1" },
       { key: "btn2", name: "2" },
@@ -40,18 +42,7 @@ Page({
     this.fetchButtonsData();
     
   },
-  getStorageSyncTable() {
-    // 从本地存储中获取 tableData，若没有则初始化为空数组
-    //const storedTableData = wx.getStorageSync('tableData') || [];
-    // 获取当前页面的 dateValue（假设你在页面中已经定义了 dateValue）
-    //const currentDateValue = this.data.dateValue;
-    // 使用 filter 筛选出 dateValue 与当前页面的 dateValue 相同的项
-    //const filteredTableData = storedTableData.filter(item => item.dateValue === currentDateValue);
-    // 设置到页面的 data 中，渲染页面
-    //this.setData({
-      //tableData: filteredTableData,
-    //});
-  },
+  
   onShow() {
     const app = getApp();
     const buttons = app.globalData.buttons;
@@ -71,6 +62,17 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
+  },
+  
+
+  // 计算输入框的高度，确保随内容变化
+  calculateHeight: function(value) {
+    // 设置行高
+    const lineHeight = 20; 
+    // 计算内容的行数
+    const lineCount = Math.ceil(value.length / 30); // 假设每行30个字符
+    // 高度随着内容增加
+    return Math.max(lineCount * lineHeight + 20, 40); // 最小高度为40px
   },
   updateDate: function () {
     const currentDate = new Date();
@@ -160,7 +162,7 @@ Page({
       });
     }  
     else if (key === "confirm"  && this.data.ReveseshowcardId && !this.data.showPopup && !this.data.showcardId) {
-      let { rowId, card_id, tableData } = this.data;
+      let { rowId, card_id, tableData, dateValue } = this.data;
       if (!card_id || card_id.trim() === '') {
         card_id = "000"; // 如果为空，赋值为 '000'
       }
@@ -172,7 +174,6 @@ Page({
         });
         return;
       }
-    
       // 发起请求修改数据
       wx.request({
         url: 'https://whitepanda.cn/updateJinhuo', // 替换为实际后端接口地址
@@ -196,9 +197,9 @@ Page({
               return item;
             });
             this.setData({
-              tableData: updatedTableData,
-              
+              tableData: updatedTableData,    
             });
+            this.Determine_balance(card_id, dateValue)
           } else {
             wx.showToast({
               title: response.data.message || '修改失败',
@@ -280,17 +281,17 @@ Page({
           if (res.statusCode === 200) {
             // 将存储的数据插入到表格顶部
             const updatedTableData = [dataToTable, ...tableData]; // 将新数据插入到最前面
-            // 获取本地存储的 tableData，若没有则初始化为空数组
-            //let localTableData = wx.getStorageSync('tableData') || [];
-            // 将新数据添加到现有的本地数据中
-            //localTableData.unshift(dataToTable); // 插入新的数据到数组顶部
-            // 将更新后的数据保存到本地存储
-            //wx.setStorageSync('tableData', localTableData);
+          
             this.setData({ tableData: updatedTableData }); // 更新页面数据
+            this.Determine_balance(card_id, dateValue, () => {
+              if (ru < 0) {
+                this.saveOverPayment(dataToSave); // 在 Determine_balance 执行完后再执行
+              }
+            });
             console.log("tableData",updatedTableData)
             wx.showToast({ title: '入库成功！', icon: 'none', duration: 1000 });   
           } else {
-            wx.showToast({ title: '保存失败', icon: 'none', duration: 1000 });
+            wx.showToast({ title: '入库失败！', icon: 'none', duration: 1000 });
           }
         },
         fail: (err) => {
@@ -346,6 +347,232 @@ Page({
       }
       
     }
+  },
+  
+  
+
+  Determine_balance: function(card_id,dateValue,callback){
+    const { tableData } = this.data
+    console.log("card_id,tableData",card_id, tableData)
+    wx.request({
+      url: 'https://whitepanda.cn/getCardData', // 替换为实际后端接口地址
+      method: 'POST',
+      data: { dateValue }, // 传递日期参数
+      success: (res) => {
+        if (res.statusCode === 200 && res.data.success) {
+          // 对获取到的数据进行倒序，并且转换isCancel的1为true 0为 false
+          const reversedData = res.data.data.reverse().map(item => ({
+            ...item,
+            isCancel: item.isCancel === 1, // 转换 isCancel 的值
+            isDeal: item.isDeal === 1 ? true : (item.isDeal !== undefined ? item.isDeal : false), // 如果没有 isDeal 或 undefined 则设置为 false
+          }));
+          const updatedData = reversedData.map(item => ({
+            ...item,
+            isDeal: item.isDeal === true ? true : false // 只有 isDeal 为 true 时保留 true，其他都设置为 false
+          }));
+          console.log("降序后的",updatedData)
+          const result = tableData
+            .filter(item => item.card_id === card_id && (item.isDeleted !== true)) // 匹配 card_id 且 isDeleted 不为 true
+            .map(item => ({
+              value: Number(item.value), // 将 value 转换为数字
+              name: item.name
+            }));
+                                                   
+          // 计算 value 的总和
+          const totalValue = result.reduce((sum, item) => sum + item.value, 0);
+          const result_updatedData = updatedData
+            .filter(item => item.num === card_id) // 匹配 card_id
+            .map(item => ({
+              jine: Number(item.jine), // 将 value 转换为数字
+              name: item.user_name
+            }));
+          // 提取 result_updatedData 中第一个 name
+          const firstUserName = result_updatedData.length > 0 ? result_updatedData[0].name : "未安排";
+          const totalJine = result_updatedData.reduce((sum, item) => sum + item.jine, 0);
+          const balance = totalJine - totalValue
+          let borderColor = '#ffffff'; // 默认灰色边框
+          let symbol = ''; // 默认灰色边框
+          if (balance === 0) {
+            borderColor = '#5AF22C'; // balance 为 0 时，边框为绿色
+            symbol = '❇️';
+          } else if (balance < 0) {
+            borderColor = '#FC3008';
+            symbol = '🅾️' ; // balance 小于 0 时，边框为红色
+          } else if (balance > 0) {
+            borderColor = '#D9D4C7'; // balance 小于 0 时，边框为红色❇️✴️🅾
+            symbol = '✴️';
+          }
+          const displayBalance = "=" + balance;
+          // 处理 result 中的每个 value，前面加上 - 号
+          const updatedResult = result.map(item => {
+            // 判断 value 是否为负数
+            const formattedValue = item.value >= 0 ? `-${item.value}` : `+${Math.abs(item.value)}`;
+            
+            // 返回更新后的 item
+            return {
+              ...item,
+              value: formattedValue // 根据条件修改 value
+            };
+          });
+          const valueString = updatedResult
+            .map(item => item.value) // 提取 value
+            .reverse() // 倒序排列
+            .join(""); // 将 value 用空字符串连接成一个长字符串
+
+          console.log("应付", totalJine);
+          console.log("已付款:", valueString);
+          console.log("余款", balance);
+          console.log("客户", firstUserName);
+          console.log("symbol", symbol);
+          
+          // 将返回的数据存储到页面的 cardData 中
+          this.setData({
+            cardData: updatedData,
+            totalJine: totalJine,
+            valueString: valueString,
+            balance: balance,
+            firstUserName: firstUserName,
+            displayBalance: displayBalance,
+            borderColor: borderColor,
+            card_number: card_id,
+            symbol:symbol,
+          });
+          // 操作完成后执行回调
+          if (callback && typeof callback === 'function') {
+             callback(); // 回调执行
+          } 
+          
+        } else {
+          wx.showToast({
+            title: '获取数据失败',
+            icon: 'none'
+          });
+          reject(new Error('fetchCardData 失败')); // 请求失败，执行 reject
+        }
+      },
+      fail: (error) => {
+        wx.showToast({
+          title: '请求失败',
+          icon: 'none'
+        });
+      }
+    });
+    
+  },
+  saveOverPayment: function(dataToSave){
+    const { totalJine } = this.data
+    console.log("存储的值为负数，确认是否需要登记多付！")
+    console.log("dataToSave_totalJine", dataToSave, totalJine)
+    const card_id = "🆔" + dataToSave.card_id
+    const value = "多付" + dataToSave.value
+    const Jine = "卡总额" + totalJine
+    this.setData({
+      showpOverPayment:true,
+      over_card_id : card_id,
+      over_value : value,
+      over_name : dataToSave.name,
+      over_totalJine : Jine,
+      over_data: dataToSave,
+
+
+    });
+
+  },
+  onNotesChange: function(e) {
+    let value = e.detail.value;
+    console.log(value)
+    // 获取文本框内容的高度
+    let numHeight = this.calculateHeight(value);
+    
+    // 更新 num 和 numHeight
+    this.setData({
+      notes: value,
+      numHeight: numHeight
+    });
+  },
+  onConfirm: function() {
+    const {over_data, totalJine, notes} = this.data
+    console.log(over_data,totalJine,notes)
+    // 准备要发送的数据
+    const dataToSave = {
+      card_id: over_data.card_id,
+      dateValue: over_data.dateValue,
+      id: over_data.id,
+      name: over_data.name,
+      user_key: over_data.user_key,
+      value: over_data.value,
+      totalJine: totalJine, // 数字类型数据
+      notes: notes // 文本类型数据
+    };
+    // 发送 POST 请求到服务器
+    wx.request({
+      url: 'https://whitepanda.cn/saveOverData',
+      method: 'POST',
+      data: dataToSave,
+      success: (res) => {
+        console.log('服务器响应:', res);
+        if (res.statusCode === 200) {
+          if (res.data.message === '数据保存成功') {
+            wx.showToast({
+              title: '已保存到待追！',
+              icon: 'success',
+            });
+            this.setData({
+              showpOverPayment: false,
+              notes: "",
+            });
+          } else {
+            wx.showToast({
+              title: '保存失败，请重试',
+              icon: 'none',
+            });
+          }
+        } else {
+          wx.showToast({
+            title: `请求失败: ${res.statusCode}`,
+            icon: 'none',
+          });
+        }
+      },
+      fail: (error) => {
+        console.error('请求失败:', error);
+        wx.showToast({
+          title: '请求失败',
+          icon: 'none',
+        });
+      }
+    });
+  },
+  onCancel: function() {
+    this.setData({
+      showpOverPayment:false,
+      notes:"",
+    });
+  },
+  CopyCardData:function() {
+    const {firstUserName,card_number,symbol,totalJine,valueString,displayBalance} = this.data
+    // 组合要复制的文本
+    const textToCopy = `${firstUserName}\n${card_number}${symbol}${totalJine}${valueString}${displayBalance}`;
+
+    // 调用 wx.setClipboardData 将文本复制到剪贴板
+    wx.setClipboardData({
+      data: textToCopy,
+      success: function(res) {
+        wx.showToast({
+          title: `复制 ${card_number}号 成功!`,
+          icon: 'none',
+          duration: 1000,
+        });
+      },
+      fail: function(err) {
+        console.error('复制失败:', err);
+        wx.showToast({
+          title: '复制失败!',
+          icon: 'none',
+          duration: 1500,
+        });
+      }
+    });
   },
   getJinhuoData() {
     const {dateValue} = this.data
@@ -412,6 +639,7 @@ Page({
   onLongPress: function(e) {
     var that = this;
     const id = e.currentTarget.dataset.id; // 获取长按行的 id
+    const card_id = e.currentTarget.dataset.cardid;  // 获取当前行的id
     const updatedTableData = that.data.tableData.map(item => 
       item.id === id ? { ...item, isSelected: true } : item
     );
@@ -427,7 +655,8 @@ Page({
         if (res.confirm) {
           //that.deleteData(itemToDelete, index); // 如果用户确认，调用删除数据的函数
           // 调用删除函数，传递 ID
-          that.deleteData(id);
+          that.deleteData(id,card_id);
+          that.deleteOverData(id);
           console.log('删除成功！');
         }else if (res.cancel) {
           // 用户点击了取消，重置所有行的 isSelected 状态
@@ -444,8 +673,43 @@ Page({
     console.log('长按的行 ID:', id);
 
   },
-  // 删除数据库的条数据
-  deleteData: function (id) {
+  //删除多付信息的数据
+  deleteOverData: function(id){
+    console.log("删除多付信息的数据",id)
+    wx.request({
+      url: 'https://whitepanda.cn/deleteOverData', // 替换为实际的删除 API URL
+      method: 'POST',
+      data: { id: id }, // 发送的删除数据，包含要删除的 id
+      success: (res) => {
+        console.log('删除响应:', res);
+        if (res.statusCode === 200 && res.data.message === '数据删除成功') {
+          wx.showToast({
+            title: '多付信息删除成功',
+            icon: 'none',
+          });
+          consol.log("多付信息删除成功！")
+          // 可以在这里更新数据列表，或者刷新页面
+          // 比如可以调用更新数据的函数来重新获取表格数据
+        } else {
+          wx.showToast({
+            title: '删除失败，请重试',
+            icon: 'none',
+          });
+        }
+      },
+      fail: (error) => {
+        console.error('请求失败:', error);
+        wx.showToast({
+          title: '请求失败',
+          icon: 'none',
+        });
+      }
+    });
+  },
+  // 删除进货数据库的条数据
+  deleteData: function (id,card_id) {
+    const { dateValue } = this.data
+    console.log("dateValue",dateValue)
     const that = this;
     // 调用后端删除接口
     wx.request({
@@ -469,10 +733,12 @@ Page({
             ...item,
             isSelected: false
           }));
-
+          
           that.setData({
             tableData: afterData
           });
+          //@@@重新计算卡状态数据@@@//
+          that.Determine_balance(card_id,dateValue);
           // 将更新后的数据保存回本地存储
           wx.setStorageSync('tableData', updatedstoredTableData);
   

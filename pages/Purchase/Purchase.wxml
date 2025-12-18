@@ -10,6 +10,12 @@
     <text>{{inputValue}}</text> <!-- 显示输入的数字 -->
   </view>
 </view>
+<!-- 表tou -->
+<view class="table-shuju-shang-card"  style="border: 1px solid {{borderColor}}" bindtap="CopyCardData" >
+<view class="table-row-shuju-shang-card">
+    <view class="table-cell">{{firstUserName}}{{card_number}}{{symbol}}{{totalJine}}{{valueString}}{{displayBalance}}</view>
+</view>
+</view>
 
 <!-- 表tou -->
 <view class="table-shuju-shang">
@@ -26,11 +32,11 @@
   <block wx:for="{{tableData}}" wx:key="id" >
     <view class="table-row-shuju {{item.isSelected ? 'table-row-selected' : ''}} {{item.isDeleted ? 'table-row-delete' : ''}}">
       <view class="table-cell"  data-key="{{item.user_key}}" bindtap="handleRowClick" 
-    data-name="{{item.name}}"   data-id="{{item.id}}" bindlongpress="onLongPress">{{item.name}}</view>
+    data-name="{{item.name}}"   data-cardid="{{item.card_id}}" data-id="{{item.id}}" bindlongpress="onLongPress">{{item.name}}</view>
       <view class="table-cell created-at"  data-key="{{item.user_key}}" bindtap="handleRowClick" 
-    data-name="{{item.name}}" data-id="{{item.id}}" bindlongpress="onLongPress">{{item.created_at}}</view>
+    data-name="{{item.name}}" data-cardid="{{item.card_id}}" data-id="{{item.id}}" bindlongpress="onLongPress">{{item.created_at}}</view>
       <view class="table-cell"  data-key="{{item.user_key}}" bindtap="handleRowClick" 
-    data-name="{{item.name}}" data-id="{{item.id}}" bindlongpress="onLongPress">{{item.value}}</view> 
+    data-name="{{item.name}}" data-cardid="{{item.card_id}}" data-id="{{item.id}}" bindlongpress="onLongPress">{{item.value}}</view> 
       <view class="table-cell card-id"  data-key="{{item.user_key}}" bindtap="reviseCardid" 
     data-name="{{item.name}}" data-cardid="{{item.card_id}}" data-id="{{item.id}}" bindlongpress="onLongPress">{{item.card_id}}</view>
     </view>
@@ -136,3 +142,26 @@
     <!-- 其他模拟框内容，如确认按钮等 -->
   </view>
 </view>
+
+<!-- 虚拟框 -->
+<view wx:if="{{showpOverPayment}}" class="popup">
+  <view class="lable-title">检测到入款为负数，是否需要登记待追？</view>
+
+    <view class="popup-content-copy">
+      <!-- 显示复制的内容 -->
+      <view class="copied-content">{{over_name}} {{over_card_id}} {{over_totalJine}} {{over_value}}</view>
+      <!-- 文本框部分 -->
+      <view class="input-row">
+        <view class="input-container-over">
+          <view class="input-label"></view>
+          <textarea class="input-box num-box" value="{{notes}}" bindinput="onNotesChange" placeholder="添加备注信息" style="height:{{numHeight}}px;"></textarea>
+        </view>
+      </view>
+
+      <view class="button-container">
+        <button bindtap="onCancel" class="cancel-button">取消</button>
+        <button bindtap="onConfirm" class="confirm-button">确定</button>
+      </view>
+    </view>
+  </view>
+

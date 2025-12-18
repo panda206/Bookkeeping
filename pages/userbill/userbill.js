@@ -34,8 +34,11 @@ Page({
     const rowName = JSON.parse(options.rowName || '[]');
     const rowId = JSON.parse(options.rowId || '[]');
     let dateValue = JSON.parse(options.dateValue || '[]');
+    
     const formattedDate = formatDate(dateValue);
-    this.fetchCardData(dateValue, rowId); // 调用 fetchCardData 函数并传递 dateValue
+    this.fetchCardData(dateValue, rowId, jinhuoData); // 调用 fetchCardData 函数并传递 dateValue
+    
+    console.log("接收到的jinhuoData",jinhuoData)
     console.log("接收到的dateValue",rowId)
     console.log("接收到的rowName",rowName)
     const processedData = chuhuoData.map(item => ({
@@ -59,6 +62,7 @@ Page({
 
     // 设置数据
     this.setData({
+
       jinhuoData: grouped,
       totalValue:totalValue,
       chuhuoData: formattedData,
@@ -88,7 +92,7 @@ Page({
       if (item.value < 0) {
           color = '#FC3008'; // 负数的字体颜色为红色
       }
-      console.log(`值: ${item.value}, 出现次数: ${valueCounts[item.value]}, 设置颜色: ${color}`); // 输出调试信息
+      //console.log(`值: ${item.value}, 出现次数: ${valueCounts[item.value]}, 设置颜色: ${color}`); // 输出调试信息
       return { ...item, color }; // 为每个数据项增加 color 属性
     });
     console.log("data",data)
@@ -280,8 +284,9 @@ Page({
       });
     }
   },
-  fetchCardData: function(dateValue, rowId) {
+  fetchCardData: function(dateValue, rowId, jinhuoData) {
     
+    console.log("jinhuoData", jinhuoData);
     console.log("dateValue", dateValue);
     console.log("rowId", rowId);
   
@@ -296,15 +301,37 @@ Page({
             const reversedData = res.data.data.reverse();
             console.log(reversedData)
             const matchingItems = reversedData.filter(item => item.user_key === rowId);
+            console.log("matchingItems:", matchingItems);
             // 计算 jine 的总和
             const totalJine = matchingItems.reduce((sum, item) => sum + (item.jine || 0), 0);
             console.log("总和 jine:", totalJine);
-            
+            matchingItems.forEach(item => {
+              if (item.isCancel === 1) {
+                  const cardId = item.num;  // 假设 num 对应 jinhuoData 中的 card_id
+                  // 找到 jinhuoData 中所有与 cardId 匹配的项
+                  const matchingJinhuoItems = jinhuoData.filter(jinhuoItem => jinhuoItem.card_id === cardId);  
+                  // 计算 matchingJinhuoItems 的 value 总和
+                  const totalValue = matchingJinhuoItems.reduce((sum, jinhuoItem) => sum + (jinhuoItem.value || 0), 0);
+                  // 计算 cha
+                  const cha = (item.jine || 0) - totalValue;
+                  // 将 cha 添加到该项数据中
+                  item.cha = cha;
+                  console.log(`更新 item ${item.id} 的 cha 为:`, cha);
+              }
+            });
+            // 计算 isCancel 为 1 的所有项的 cha 总和
+            const totalCha = matchingItems
+              .filter(item => item.isCancel === 1)
+              .reduce((sum, item) => sum + (item.cha || 0), 0);
+
+            console.log("所有 isCancel 为 1 的 cha 总和:", totalCha);
+            const totalarrange = totalJine - totalCha
             // 将返回的数据存储到页面的 cardData 中
             this.setData({
               cardData: reversedData,
               totalJine: totalJine,
-              
+              totalCha: totalCha,  // 将总和存储到 totalCha
+              totalarrange: totalarrange
             });
             console.log(this.data.cardData)
             resolve(); // 请求成功，执行 resolve
@@ -326,6 +353,7 @@ Page({
       });
     });
   },
+  
   /**
    * 生命周期函数--监听页面初次渲染完成
    */

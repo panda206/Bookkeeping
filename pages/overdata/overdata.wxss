@@ -1,0 +1,571 @@
+.title {
+  flex: 1; /* 每个单元格均分宽度 */
+  text-align: left; /* 文本居中 */
+  /*border: 1px solid #05C160; /* 单元格边框 */
+  padding: 0px 18px; /* 垂直内边距 */
+  padding-top: 5px;
+  /* 移除边框样式或设置边框颜色为透明 */
+  border: 1px solid transparent;
+  font-size: 14px;
+  color: #555;
+}
+
+.table-shuju-shang {
+  width: 95%; /* 表格宽度 */
+  margin-left: auto; /* 左边距自动 */
+  margin-right: auto; /* 右边距自动 */
+  margin-top: 5px; /* 距离上一个元素的距离，可根据需要调整 */
+  background-color: #ffffff; /* 背景颜色 */
+  border-top-left-radius: 10px;  /* 左下角圆角 */
+  border-top-right-radius: 10px; /* 右下角圆角 */
+}
+.table-shuju-shang-addover {
+  width: 95%; /* 表格宽度 */
+  margin-left: auto; /* 左边距自动 */
+  margin-right: auto; /* 右边距自动 */
+  margin-top: 0px; /* 距离上一个元素的距离，可根据需要调整 */
+  background-color: #393f50; /* 背景颜色 */
+  color: #ffffff;
+
+}
+.table-row-shuju-shang {
+  display: flex;
+  width: 100%;
+  border-bottom: 1px solid #ccc; /* 底部边框线 */
+}
+.table-cell {
+  flex: 1; /* 每个单元格均分宽度 */
+  text-align: center; /* 文本居中 */
+  /*border: 1px solid #05C160; /* 单元格边框 */
+  padding: 5px 0; /* 垂直内边距 */
+  /* 移除边框样式或设置边框颜色为透明 */
+  border: 1px solid transparent;
+}
+.table-cell-addover {
+  flex: 1; /* 每个单元格均分宽度 */
+  text-align: center; /* 文本居中 */
+  /*border: 1px solid #05C160; /* 单元格边框 */
+  padding: 5px 0; /* 垂直内边距 */
+  /* 移除边框样式或设置边框颜色为透明 */
+  border: 1px solid transparent;
+}
+
+/* 总容器 */
+.overdata-container {
+  width: 95%; /* 表格宽度 */
+  margin-left: auto; /* 左边距自动 */
+  margin-right: auto; /* 右边距自动 */
+  margin-top: 0px; /* 距离上一个元素的距离，可根据需要调整 */
+  background-color: #ffffff; /* 背景颜色 */
+  
+}
+/* 每组数据的容器 */
+.data-group {
+  margin-bottom: 0px; /* 每组数据之间的间距 */
+  border-bottom: 0.5px solid #D3D3D3; /* 每组数据的分隔线 */
+  padding-bottom: 10px; /* 内部间距 */
+}
+/* 单行的容器 */
+.row {
+  display: flex;
+  margin-bottom: 0px;
+
+}
+/* 每个单元格 */
+.cell {
+  flex: 1;
+  padding: 5px 0; /* 垂直内边距 */
+  text-align: center;
+}
+/* 设置 card_id 的字体大小和颜色 */
+.card-id {
+  font-size: 16px; /* 设置字体大小 */
+  font-style: italic; /* 设置字体为斜体 */
+  color: #333333;  /* 设置字体颜色 */
+}
+.value {
+  font-size: 16px; /* 设置字体大小 */
+  color: #fc3030;  /* 设置字体颜色 */
+}
+
+/* notes 部分 */
+.notes-cell {
+  flex: 1;
+  padding: 5px 10px; /* 垂直内边距 */
+  text-align: left;
+  font-size: 13px;     /* 调整字体大小 */
+  color: #666;         /* 设置文字颜色 */
+  border-bottom: 1px solid #D3D3D3; /* 灰色下划线 */
+  margin-left: 25px;    /* 适当调整顶部间距 */
+  margin-right: 25px;    /* 适当调整顶部间距 */
+  border-radius: 5px;    /* 圆角效果 */
+  border: 0.5px solid #f0f0f0;    /* 设置边框颜色和宽度 */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0); /* 添加轻微的阴影效果 */
+  background-color: #f0f0f0;
+}
+
+
+.table-shuju-xia {
+  width: 95%; /* 表格宽度 */
+  margin-left: auto; /* 左边距自动 */
+  margin-right: auto; /* 右边距自动 */
+  margin-top: 0px; /* 距离上一个元素的距离，可根据需要调整 */
+  background-color: #ffffff; /* 背景颜色 */
+  border-bottom-left-radius: 10px;  /* 左下角圆角 */
+  border-bottom-right-radius: 10px; /* 右下角圆角 */
+}
+.table-row-shuju-xia {
+  display: flex;
+  width: 100%;
+  /*border-bottom: 1px solid #05C160; /* 底部边框线 */
+}
+
+/* 
+/* 弹出框容器 */
+.modal-container {
+  display: flex;
+  position: fixed;
+  justify-content: center;
+  align-items: center;
+  top: 40%; /* 距离顶部 50% */
+  left: 50%; /* 距离左侧 50% */
+  transform: translate(-50%, -50%); /* 使框体自身居中 */
+  width: 100%;
+  height: 120%;
+  background-color: rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 弹出框 */
+.modal {
+  width: 85%;
+  max-width: 500px;
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 0 auto; /* 确保弹出框居中显示 */
+}
+
+/* 每行输入框 */
+.modal-row {
+  display: flex;
+  flex-wrap: wrap; /* 确保换行 */
+  margin-bottom: 0px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 第一行四个显示框 */
+.modal-cell:nth-child(1), .modal-cell:nth-child(2), .modal-cell:nth-child(3), .modal-cell:nth-child(4) {
+  flex: 1; /* 每个输入框占据相等宽度 */
+  padding: 4px;
+  box-sizing: border-box;
+  align-items: center;         /* 垂直居中 */
+  display: flex;
+  justify-content: center;     /* 水平居中 */
+  align-items: center;         /* 垂直居中 */
+  
+}
+.modal-cell:nth-child(1) .modal-input {
+  color: #666; /* 设置卡号输入框默认字体颜色为灰色 */
+}
+
+
+.modal-input,  .picker-placeholder {
+  display: flex;
+  width: 100%;
+  height: 40px;             /* 设置固定高度 */
+  padding: 10px;            /* 设置内边距 */
+  border-radius: 5px;       /* 圆角 */
+  text-align: center;       /* 文字居中 */
+  font-size: 15px;          /* 设置字体大小 */
+  box-sizing: border-box;   /* 确保内边距和边框不会影响总宽度 */
+  justify-content: center;     /* 水平居中 */
+  align-items: center;         /* 垂直居中 */
+  background-color: #f0f0f0;
+ 
+}
+/* 第二行（备注框） */
+.modal-cell:nth-child(5) {
+  flex: 1 100%; /* 备注框占满整行 */
+  padding: 5px;
+  justify-content: left;     /* 水平居中 */
+  box-sizing: border-box;
+}
+/* 备注输入框（第二行）样式 */
+.modal-input-ps {
+  width: 100%; /* 使输入框填满父容器 */
+  padding: 6px 10px; /* 去除上下内边距，只保留左右边距 */
+  background-color: #f0f0f0;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: left;
+  box-sizing: border-box; /* 包括内边距和边框 */
+  min-height: 56px; /* 设置最小高度 */
+  max-height: 200px; /* 最大高度限制 */
+  line-height: 1.5em; /* 行高 */
+  resize: none; /* 禁止手动调整大小 */
+  color: rgb(102, 102, 102);
+  overflow-y: auto; /* 自动显示滚动条 */
+}
+/* 每个输入框 */
+.modal-cell {
+  position: relative;
+  display: flex;
+  padding: 0px;
+  flex: 1; /* 所有输入框占用相同宽度 */
+  align-items: center;
+  justify-content: center;
+}
+
+
+.modal-input {
+  display: flex;
+  width: 100%;
+  height: 35px;
+  padding: 0px;
+  border: 0.5px solid #ccc;
+  border-radius: 5px;
+  text-align: center;
+  font-size: 15px;
+  align-items: center;
+  justify-content: center;
+
+}
+/* picker的占位符 */
+.picker-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  font-size: 15px;
+  border-radius: 5px;
+  
+}
+/* 按钮 */
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.modal-button {
+  display: flex;
+  padding: 0px;
+  background-color: #007aff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  width: 45%;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+}
+.modal-button:first-child {
+  background-color: #f0f0f0;
+  color: #666;
+}
+
+/* 人员弹出框样式 */
+.popup-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* 半透明背景 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+  
+}
+
+.popup-content {
+  background-color: #ffffff;
+  padding: 20px;
+  width: 80%; /* 弹出框宽度 */
+  height: 160px;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 0px; /* 行间距 */
+  border-radius: 20px;     /* 设置圆角 */
+  
+}
+
+.popup-row {
+  display: flex;
+  justify-content: space-between; /* 按钮横向均匀分布 */
+}
+
+.popup-btn {
+  width: 18%; /* 每个按钮宽度占父容器的23% */
+  height: 45px; /* 按钮高度 */
+  background-color: #007bff70;
+  color: white;
+  border: none;
+  border-radius: 15px; /* 圆角按钮 */
+  font-size: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 12px;
+}
+.popup-btn[plain] {
+  border: none;
+  background-color: #f0f0f0;
+} 
+.popup-btn.selected {
+  background-color: #007aff; /* 选中时的背景颜色 */
+  color: white; /* 选中时的文字颜色 */
+}
+
+.popup-btn:active {
+  background-color: #007aff; /* 按钮按下时的背景颜色 */
+}
+.cancel-btn {
+  background-color: #f44336;
+  color: white;
+  width: 140px;
+  height: 40px;
+}
+
+.confirm-btn {
+  color: white;
+  width: 140px;
+  height: 40px;
+  background-color: #34cf39;
+}
+.custom-modal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center; /* 文字居中 */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.1); /* 半透明遮罩 */
+  z-index: 10; /* 高于键盘的z-index */
+}
+.modal-content {
+  display: flex;
+  flex-direction: column; /* 纵向排列内容 */
+  align-items: center; /* 子项水平居中 */
+  justify-content: center; /* 子项垂直居中 */
+  background-color: white;
+  padding: 15px;
+  padding-right: 20px;
+  padding-left: 20px;
+  border-radius: 20px;
+  width: 50%;  /* 调整为所需的宽度 */
+  height: auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* 可选的阴影效果 */
+}
+
+
+
+
+/*弹出框容器——————————————————————————————————————————————————————————————*/
+/* 弹出框容器 */
+.modal-container-show-modal {
+  display: flex;
+  position: fixed;
+  justify-content: center;
+  align-items: center;
+
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+/* 弹出框 */
+.modal-show-modal {
+
+  width: 50%;
+  max-width: 500px;
+  background-color: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  margin: 0 auto; /* 确保弹出框居中显示 */
+  align-items: center; /* 确保内部元素（输入框）居中 */
+}
+
+/* 输入框样式 */
+.modal-input-show-modal {
+  display: flex;
+  width: 100%; /* 使输入框填满父容器 */
+  padding: 0 18px; /* 去除上下内边距，只保留左右边距 */
+  
+  background-color: #f0f0f0;
+  border-radius: 15px;
+  font-size: 16px;
+  text-align: center;
+  justify-content: center;
+  align-items: center; /* 垂直居中 */
+  box-sizing: border-box; /* 包括内边距和边框 */
+  height: 35px; /* 固定输入框高度 */
+  
+}
+
+
+/* 按钮样式 */
+.modal-footer-show-modal {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.modal-button-show-modal {
+  display: flex;
+  padding: 10px 10px;
+  background-color: #007aff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  width: 45%;
+  height: 34px;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-button-show-modal:first-child {
+  background-color: #f0f0f0;
+  color: #666;
+}
+
+/* 卡号显示框 */
+.cardid-card-id {
+  cursor: pointer;
+  padding: 5px;
+  text-align: center;
+}
+/*日期选择器————————————————————————————————————————————————————————*/
+.modal-container-show-modal-date {
+  display: flex;
+  position: fixed;
+  justify-content: center;
+  align-items: center;
+
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+/* 弹出框 */
+.modal-show-modal-date {
+
+  width: 50%;
+  max-width: 500px;
+  background-color: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  margin: 0 auto; /* 确保弹出框居中显示 */
+  align-items: center; /* 确保内部元素（输入框）居中 */
+}
+
+.picker-revise {
+  display: flex;
+  justify-content: center; /* 水平居中 */
+  align-items: center; /* 垂直居中 */
+  text-align: center;
+  width: 100%; /* 填满父容器 */
+  padding: 5px 0px;
+  background-color: #f0f0f0; /* 设置背景颜色 */
+  color: rgb(0, 24, 129); /* 设置字体颜色 */
+  border-radius: 20px;
+  
+}
+
+/* 设置占位符文字颜色 */
+.picker-placeholder-revise {
+  color: #007aff; /* 设置占位符文字颜色 */
+  font-size: 18px; /* 设置占位符字体大小 */
+  
+}
+
+/*————————————————————————————————————————————————————————
+/* 备注弹出框容器 */
+.modal-container-show-modal-notes {
+  display: flex;
+  position: fixed;
+  justify-content: center;
+  align-items: center;
+  top: 40%; /* 距离顶部 50% */
+  left: 50%; /* 距离左侧 50% */
+  transform: translate(-50%, -50%); /* 使框体自身居中 */
+  width: 100%;
+  height: 120%;
+  background-color: rgba(0, 0, 0, 0.1);
+  z-index: 999;
+}
+
+/* 弹出框 */
+.modal-show-modal-notes {
+
+  width: 70%;
+  max-width: 500px;
+  background-color: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  margin: 0 auto; /* 确保弹出框居中显示 */
+  align-items: center; /* 确保内部元素（输入框）居中 */
+}
+/* 输入框样式 */
+.modal-input-show-modal-notes {
+  display: flex;
+  width: 100%; /* 使输入框填满父容器 */
+  padding: 5px 10px; /* 去除上下内边距，只保留左右边距 */
+  background-color: #f0f0f0;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: left; /* 设置文本左对齐 */
+  box-sizing: border-box; /* 包括内边距和边框 */
+  min-height: 60px; /* 设置最小高度 */
+  max-height: 200px; /* 最大高度限制 */
+  line-height: 1.5em; /* 行高 */
+  resize: none; /* 禁止手动调整大小 */
+  color:rgb(102, 102, 102);
+  
+}
+
+
+/* 按钮样式 */
+.modal-footer-show-modal-notes {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.modal-button-show-modal-notes {
+  display: flex;
+  padding: 10px 10px;
+  background-color: #007aff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  width: 45%;
+  height: 34px;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-button-show-modal-notes:first-child {
+  background-color: #f0f0f0;
+  color: #666;
+}
+/*end____________________________________________*/
+
+
+
+

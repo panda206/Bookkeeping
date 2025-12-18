@@ -7,7 +7,8 @@
     "pages/Purchase/Purchase",
     "pages/userbill/userbill",
     "pages/calculation/calculation",
-    "pages/card/card"
+    "pages/card/card",
+    "pages/overdata/overdata"
   ],
   "window": {
     "navigationBarTitleText": "_______",

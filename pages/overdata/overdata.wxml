@@ -1,0 +1,213 @@
+<view class="title">待追信息</view>
+<!-- 表tou -->
+<view class="table-shuju-shang">
+<view class="table-row-shuju-shang">
+    <view class="table-cell">客户</view>
+    <view class="table-cell">卡号</view>
+    <view class="table-cell">多付</view>
+    <view class="table-cell">日期</view>
+</view>
+</view>
+
+<view class="overdata-container">
+  <!-- 遍历 overDataList 数组 -->
+  <view wx:for="{{overDataList}}" wx:key="id" class="overdata-item">
+    <!-- 第一行：name, card_id, value, dateValue -->
+    <view class="data-group" >
+    <view class="row">
+      <view class="cell" bindlongpress="onLongPress" bindtap="ReviseUser" data-userkey = "{{item.user_key}}" data-id = "{{item.id}}">{{item.name}}</view>
+      <view class="cell card-id" bindlongpress="onLongPress" bindtap="oncardClick" data-id = "{{item.id}}" data-cardid = "{{item.card_id}}">{{item.card_id}}</view>
+      <view class="cell value" bindlongpress="onLongPress" bindtap="ReviseJine" data-overvalue = "{{item.value}}" data-id = "{{item.id}}">{{item.value}}</view>
+      <view class="cell" bindlongpress="onLongPress" bindtap="ReviseDate" data-datevalue = "{{item.dateValue}}" data-id = "{{item.id}}">{{item.dateValue}}</view>
+    </view>
+
+    <!-- notes 行 -->
+    <view class="notes-cell" bindlongpress="onLongPress" bindtap="ReviseNotes" data-id = "{{item.id}}" data-notes = "{{item.notes}}" >
+      {{item.notes || '暂无备注'}}
+    </view>
+  </view>
+  </view>
+</view>
+<!-- 添加待追 -->
+<view class="table-shuju-shang-addover"  bindtap="onAddOverData" >
+<view class="table-row-shuju-shang">
+    <view class="table-cell-addover">添加待追</view>
+</view>
+</view>
+<!-- 表尾 -->
+<view class="table-shuju-xia">
+<view class="table-row-shuju-xia">
+    <view class="table-cell"></view>
+</view>
+</view>
+
+<!-- 弹出虚拟框 -->
+<view wx:if="{{showModal}}" class="modal-container">
+  <view class="modal">
+    <!-- 第一行：四个输入框 -->
+    <view class="modal-row">
+      <view class="modal-cell" bindtap="onUserNameClick">
+        <view class="modal-input" placeholder="name">{{user_name || '客户'}}</view>
+      </view>
+      <view class="modal-cell">
+        <input class="modal-input" placeholder="卡号" value="{{card_id}}" bindinput="onCardIdAdd" type="number" inputmode="decimal" />
+      </view>
+      <view class="modal-cell">
+        <input class="modal-input" placeholder="多付" value="{{value}}" bindinput="onValueInput" type="number" inputmode="decimal" />
+      </view>
+      <view class="modal-cell">
+        <!-- dateValue 使用 picker 来选择日期 -->
+        <picker class="modal-input" mode="date" value="{{dateValue}}" bindchange="onDateValueChange">
+          <view class="picker-placeholder">{{formattedDate || '日期'}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 第二行：notes -->
+    <view class="modal-row">
+      <view class="modal-cell">
+        <textarea class="modal-input-ps" placeholder="添加备注" value="{{notes}}" bindinput="onNotesInput" auto-height="true" />
+      </view>
+    </view>
+
+    <!-- 确认按钮 -->
+    <view class="modal-footer">
+      <button class="modal-button" bindtap="onCancel">取消</button>
+      <button class="modal-button" bindtap="onConfirm">确认</button>
+      
+    </view>
+  </view>
+</view>
+<!-- 用户名添加 -->
+<view class="popup-container" wx:if="{{showUserButton_2}}">
+  <view class="popup-content">
+    <!-- 第一行 -->
+    <view class="popup-row">
+      <button class="popup-btn {{selectedKey === 'btn1' ? 'selected' : ''}}" 
+      plain='true' bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="btn1" data-index="0">{{buttons[0].name}}</button>
+      <button class="popup-btn {{selectedKey === 'btn2' ? 'selected' : ''}}" 
+      plain='true' bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="btn2" data-index="1">{{buttons[1].name}}</button>
+      <button class="popup-btn {{selectedKey === 'btn3' ? 'selected' : ''}}" 
+      plain='true' bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="btn3" data-index="2">{{buttons[2].name}}</button>
+      <button class="popup-btn {{selectedKey === 'btn4' ? 'selected' : ''}}" 
+      plain='true' bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="btn4" data-index="3">{{buttons[3].name}}</button>
+      <button class="popup-btn {{selectedKey === 'btn5' ? 'selected' : ''}}" 
+      plain='true' bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="btn5" data-index="4">{{buttons[4].name}}</button>
+    </view>
+    <!-- 第二行 -->
+    <view class="popup-row">
+      <button class="popup-btn {{selectedKey === 'btn6' ? 'selected' : ''}}" 
+      plain='true' bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="btn6" data-index="5">{{buttons[5].name}}</button>
+      <button class="popup-btn {{selectedKey === 'btn7' ? 'selected' : ''}}" 
+      plain='true' bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="btn7" data-index="6">{{buttons[6].name}}</button>
+      <button class="popup-btn {{selectedKey === 'btn8' ? 'selected' : ''}}" 
+      plain='true' bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="btn8" data-index="7">{{buttons[7].name}}</button>
+      <button class="popup-btn {{selectedKey === 'btn9' ? 'selected' : ''}}" 
+      plain='true' bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="btn9" data-index="8">{{buttons[8].name}}</button>
+      <button class="popup-btn {{selectedKey === 'btn10' ? 'selected' : ''}}" 
+      plain='true' bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="btn10" data-index="9">{{buttons[9].name}}</button>
+    </view>
+    <!-- 第三行 -->
+    <view class="popup-row">
+      <button class="popup-btn cancel-btn" plain="true" bindtap="onCancelTap_2">取消</button>
+      <button class="popup-btn confirm-btn" plain="true" bindtap="onConfirmTap_2">确认</button>
+    </view>
+  </view>
+</view>
+
+
+
+<!-- 弹出虚拟框卡号修改 -->
+<view wx:if="{{showcardIdModal}}" class="modal-container-show-modal">
+  <view class="modal-show-modal">
+    <view class="modal-row-show-modal">
+      <view class="modal-cell-show-modal">
+        <!-- 输入框：显示卡号 -->
+        <input class="modal-input-show-modal" placeholder="请输入新卡号" value="{{cardIdInput}}" bindinput="onCardIdInput" type="number" />
+      </view>
+    </view>
+
+    <!-- 确认/取消按钮 -->
+    <view class="modal-footer-show-modal">
+      <button class="modal-button-show-modal" bindtap="onCancelModal">取消</button>
+      <button class="modal-button-show-modal" bindtap="onConfirmCardId">确认</button>
+      
+    </view>
+  </view>
+</view>
+
+<!-- 弹出虚拟框多付修改 -->
+<view wx:if="{{showJineModal}}" class="modal-container-show-modal">
+  <view class="modal-show-modal">
+    <view class="modal-row-show-modal">
+      <view class="modal-cell-show-modal">
+        <!-- 输入框：显示卡号 -->
+        <input class="modal-input-show-modal" placeholder="请输入多付额" value="{{JineInput}}" bindinput="onJineInput" type="number" />
+      </view>
+    </view>
+
+    <!-- 确认/取消按钮 -->
+    <view class="modal-footer-show-modal">
+      <button class="modal-button-show-modal" bindtap="onCancelJineModal">取消</button>
+      <button class="modal-button-show-modal" bindtap="onConfirmJine">确认</button>
+      
+    </view>
+  </view>
+</view>
+
+<!-- 弹出虚拟框日期修改 -->
+<view wx:if="{{showDateModal}}" class="modal-container-show-modal-date">
+  <view class="modal-show-modal-date">
+    <view class="modal-row-show-modal-date">
+      <view class="modal-cell-show-modal-date">
+        <!-- 输入框：显示卡号 -->
+        <picker 
+        mode="date" 
+        value="{{selectedDate}}" 
+        bindchange="onDateChange" 
+        class="picker-revise" 
+        style="display: {{showDatePicker ? 'block' : 'none'}};">
+        <view class="picker-placeholder-revise">
+          {{selectedDate || '请选择日期'}}
+        </view>
+      </picker>
+      </view>
+    </view>
+
+    <!-- 确认/取消按钮 -->
+    <view class="modal-footer-show-modal">
+      <button class="modal-button-show-modal" bindtap="onCancelDateModal">取消</button>
+      <button class="modal-button-show-modal" bindtap="onConfirmDate">确认</button>
+      
+    </view>
+  </view>
+</view>
+
+<!-- 弹出虚拟框备注修改 -->
+<view wx:if="{{showNotesModal}}" class="modal-container-show-modal-notes">
+  <view class="modal-show-modal-notes">
+    <view class="modal-row-show-modal-notes">
+      <view class="modal-cell-show-modal-notes">
+        <!-- 输入框：显示卡号 -->
+        <textarea class="modal-input-show-modal-notes" placeholder="请输入多付额" value="{{NotesInput}}" bindinput="onNotesRevise" auto-height />
+      </view>
+    </view>
+
+    <!-- 确认/取消按钮 -->
+    <view class="modal-footer-show-modal-notes">
+      <button class="modal-button-show-modal-notes" bindtap="onCancelNotesModal">取消</button>
+      <button class="modal-button-show-modal-notes" bindtap="onConfirmNotes">确认</button>
+      
+    </view>
+  </view>
+</view>
