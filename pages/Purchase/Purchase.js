@@ -28,7 +28,12 @@ Page({
       { key: "btn7", name: "7" },
       { key: "btn8", name: "8" },
       { key: "btn9", name: "9" },
-      { key: "btn10", name: "10" }
+      { key: "btn10", name: "10" },
+      { key: "btn11", name: "11" },
+      { key: "btn12", name: "12" },
+      { key: "btn13", name: "13" },
+      { key: "btn14", name: "14" },
+      { key: "btn15", name: "15" }
     ],
     tableData: [] // 初始化表格数据为空数组
   },
@@ -244,12 +249,17 @@ Page({
         card_id = "000"; // 如果为空，赋值为 '000'
       }
       console.log("card_id",card_id)
+      console.log('运行时 buttons:', this.data.buttons);
+      console.log('运行时 keys:', this.data.buttons.map(b => b.key));
+
       const selectedButton = buttons.find(button => button.key === selectedKey);
       const currentTime = new Date();
       const hours = currentTime.getHours().toString().padStart(2, '0'); // 获取小时，补齐为两位
       const minutes = currentTime.getMinutes().toString().padStart(2, '0'); // 获取分钟，补齐为两位
       const sendtime = `${hours}:${minutes}`;
       console.log("dateValue",dateValue)
+      console.log("selectedButton",selectedButton)
+      
       const uniqueId = Date.now(); // 生成唯一 ID
       const dataToSave = {
         id: uniqueId,        // 唯一 ID

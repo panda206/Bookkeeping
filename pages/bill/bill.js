@@ -255,7 +255,7 @@ Page({
     const sums = {}; // 用于存储 btn1 到 btn10 的总和和对应名称
     console.log("btn", buttons);
     // 初始化 sums 对象，设置初始值和名称
-    for (let i = 1; i <= 10; i++) {
+    for (let i = 1; i <= 15; i++) {
         const btnKey = `btn${i}`;
         const button = buttons.find(b => b.key === btnKey);
         sums[btnKey] = {

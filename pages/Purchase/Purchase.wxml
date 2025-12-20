@@ -73,7 +73,7 @@
   </button> 
 </view>
 <!-- 弹出框容器 -->
-<!-- 弹出框容器 -->
+<!-- 用户弹出框容器 -->
 <view class="popup-container" wx:if="{{showPopup}}">
   <view class="popup-content">
     <!-- 第一行 -->
@@ -111,6 +111,24 @@
       <button class="popup-btn {{selectedKey === 'btn10' ? 'selected' : ''}}" 
       plain='true' bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
               data-key="btn10" data-index="9">{{buttons[9].name}}</button>
+    </view>
+    <!-- 第三行 -->
+    <view class="popup-row">
+      <button class="popup-btn {{selectedKey === 'btn11' ? 'selected' : ''}}" 
+      plain='true' bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="btn11" data-index="10">{{buttons[10].name}}</button>
+      <button class="popup-btn {{selectedKey === 'btn12' ? 'selected' : ''}}" 
+      plain='true' bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="btn12" data-index="11">{{buttons[11].name}}</button>
+      <button class="popup-btn {{selectedKey === 'btn13' ? 'selected' : ''}}" 
+      plain='true' bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="btn13" data-index="12">{{buttons[12].name}}</button>
+      <button class="popup-btn {{selectedKey === 'btn14' ? 'selected' : ''}}" 
+      plain='true' bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="btn14" data-index="13">{{buttons[13].name}}</button>
+      <button class="popup-btn {{selectedKey === 'btn15' ? 'selected' : ''}}" 
+      plain='true' bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
+              data-key="btn15" data-index="14">{{buttons[14].name}}</button>
     </view>
   </view>
 </view>

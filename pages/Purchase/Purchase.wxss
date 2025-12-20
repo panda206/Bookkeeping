@@ -111,7 +111,8 @@
   background-color: rgba(0, 0, 0, 0.5); /* 半透明背景 */
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;   /* 从顶部开始 */
+  padding-top: 30vh;         /* 距离屏幕顶部 45% */
   z-index: 50;
   
 }
