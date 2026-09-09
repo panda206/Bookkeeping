@@ -112,8 +112,7 @@
               data-key="11" data-index="10">{{types[10].name}}</button>
       <button class="popup-btn {{selectedKey === '12' ? 'selected' : ''}}" 
       plain='true'bindtap="onPopupBtnTap" bindlongtap="onPopupBtnLongPress" 
-              data-key="12" data-index="11">{{types[11].name}}</button>
-      
+              data-key="12" data-index="11">{{types[11].name}}</button> 
     </view>
   </view>
 </view>
@@ -156,6 +155,24 @@
       <button class="popup-btn {{selectedUserKey === 'btn10' ? 'selected' : ''}}" 
       plain='true'bindtap="onUserBtnTap" bindlongtap="onUserBtnLongPress" 
               data-key="btn10" data-index="9">{{buttons[9].name}}</button>
+    </view>
+    <!-- 第三行 -->
+    <view class="popup-row">
+      <button class="popup-btn {{selectedUserKey === 'btn11' ? 'selected' : ''}}" 
+      plain='true'bindtap="onUserBtnTap" bindlongtap="onUserBtnLongPress" 
+              data-key="btn11" data-index="10">{{buttons[10].name}}</button>
+      <button class="popup-btn {{selectedUserKey === 'btn12' ? 'selected' : ''}}" 
+      plain='true'bindtap="onUserBtnTap" bindlongtap="onUserBtnLongPress" 
+              data-key="btn12" data-index="11">{{buttons[11].name}}</button>
+      <button class="popup-btn {{selectedUserKey === 'btn13' ? 'selected' : ''}}" 
+      plain='true'bindtap="onUserBtnTap" bindlongtap="onUserBtnLongPress" 
+              data-key="btn13" data-index="12">{{buttons[12].name}}</button>
+      <button class="popup-btn {{selectedUserKey === 'btn14' ? 'selected' : ''}}" 
+      plain='true'bindtap="onUserBtnTap" bindlongtap="onUserBtnLongPress" 
+              data-key="btn14" data-index="13">{{buttons[13].name}}</button>
+      <button class="popup-btn {{selectedUserKey === 'btn15' ? 'selected' : ''}}" 
+      plain='true'bindtap="onUserBtnTap" bindlongtap="onUserBtnLongPress" 
+              data-key="btn15" data-index="14">{{buttons[14].name}}</button>
     </view>
   </view>
 </view>

@@ -76,6 +76,8 @@ Page({
     });
     console.log("rows",rows);
     console.log("buttons",this.data.buttons);
+    console.log('buttons length:', this.data.buttons.length)
+
     // 按 tp_key 顺序更新 types 的 name 值
     const updatedTypes = this.data.types.map((type) => {
       const index = parseInt(type.tp_key, 10) - 1; // tp_key 是字符串，需要转为数字并减 1 获取对应索引
@@ -259,6 +261,7 @@ Page({
       this.saveShipData();
       this.setData({
         showFac : false,
+        showX_fac :false,
       });
 
     } else {

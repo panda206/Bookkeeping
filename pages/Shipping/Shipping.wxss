@@ -407,7 +407,7 @@
 
 .circle-button-user {
   position: fixed; /* 固定定位 */
-  bottom: 56%; /* 距离屏幕底部 200rpx */
+  bottom: 59%; /* 距离屏幕底部 200rpx */
   right: 3.6%; /* 距离屏幕右侧 100rpx */
   width: 50rpx; /* 按钮宽度 */
   height: 50rpx; /* 按钮高度 */
